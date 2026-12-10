@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="比较热门 AI 个人套餐的价格、用途、额度和购买条件。">
+  <title>AI 订阅对比 · 价格与性价比指南</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #f6f5ef;
+      --paper: #fffefb;
+      --ink: #242323;
+      --muted: #625f68;
+      --line: #e4e0e5;
+      --accent: #5635ad;
+      --accent-soft: #eee8fc;
+      --bar-global: #8060cc;
+      --bar-cn: #4b8c77;
+      --green-soft: #e3f2ea;
+      --violet-dark: #261c3f;
+      --radius: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+      font-synthesis: none;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    button, select, input { font: inherit; }
+    button, select, summary { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #8562d2; outline-offset: 3px; }
+    .wrap { width: min(1200px, calc(100% - 72px)); margin-inline: auto; }
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 18px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 750; white-space: nowrap; }
+    .mark { display: inline-flex; align-items: end; gap: 2px; padding: 7px; background: var(--violet-dark); border-radius: 8px; width: 29px; height: 29px; }
+    .mark i { display: block; width: 4px; border-radius: 1px; background: #d9c8ff; }
+    .mark i:nth-child(1) { height: 6px; }
+    .mark i:nth-child(2) { height: 10px; }
+    .mark i:nth-child(3) { height: 15px; }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a { color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
+    nav a:hover { color: var(--accent); }
+    .date { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hero { display: grid; grid-template-columns: 1fr minmax(300px, .71fr); gap: clamp(24px, 5vw, 82px); align-items: center; padding-block: 56px 52px; }
+    h1 { font-size: clamp(46px, 6vw, 80px); line-height: 1.1; letter-spacing: -.075em; font-weight: 850; }
+    h1 span { color: var(--accent); }
+    .intro { margin-top: 16px; max-width: 34em; color: var(--muted); font-size: clamp(15px, 1.65vw, 18px); line-height: 1.75; }
+    .scope { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+    .scope strong { color: var(--ink); font-size: 15px; }
+    .scope > span + span::before { content: ''; display: inline-block; margin-right: 12px; width: 3px; height: 3px; vertical-align: middle; background: #8d8695; border-radius: 50%; }
+    .baseline { padding: 22px 25px; border-radius: var(--radius); color: #f9f3ff; background: radial-gradient(ellipse at 92% 8%, #4f3676 0%, transparent 68%), var(--violet-dark); }
+    .baseline h2 { font-size: 14px; font-weight: 650; color: #e0d2f6; }
+    .baseline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 13px; }
+    .baseline-grid > div + div { border-left: 1px solid #675184; padding-left: 18px; }
+    .baseline strong { display: block; color: #f4e8ff; font-size: clamp(27px, 4vw, 47px); font-weight: 760; font-variant-numeric: tabular-nums; letter-spacing: -.07em; white-space: nowrap; line-height: 1.14; }
+    .baseline p { margin-top: 7px; color: #e6d9f6; font-size: 12px; line-height: 1.6; }
+    .section-title { margin-bottom: 16px; display: flex; gap: 15px; align-items: baseline; flex-wrap: wrap; }
+    h2 { font-size: clamp(23px, 3vw, 32px); font-weight: 780; letter-spacing: -.04em; }
+    .section-title p { color: var(--muted); font-size: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { min-height: 40px; padding: 7px 16px; border-radius: 30px; color: var(--muted); background: var(--paper); border: 1px solid var(--line); white-space: nowrap; font-size: 14px; }
+    .pill:hover { color: var(--accent); border-color: #a993d2; }
+    .pill[aria-pressed="true"] { background: var(--violet-dark); color: white; border-color: var(--violet-dark); font-weight: 620; }
+    .filters { margin-top: 15px; border-block: 1px solid var(--line); padding-block: 13px; display: flex; flex-wrap: wrap; align-items: end; gap: 10px 16px; }
+    .control { display: grid; gap: 4px; color: var(--muted); font-size: 12px; }
+    .control :is(select, input) { color: var(--ink); background: var(--paper); min-height: 36px; min-width: 118px; border: 1px solid var(--line); border-radius: 8px; padding-inline: 9px 6px; font-size: 14px; }
+    .search-field { flex: 1 1 205px; }
+    .search-field input { width: 100%; }
+    .filter-actions { display: flex; flex-wrap: wrap; gap: 4px 13px; align-items: center; align-self: end; min-height: 36px; }
+    .status { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .jump-link, .clear-filters { color: var(--accent); font-size: 13px; font-weight: 650; }
+    .clear-filters { padding: 5px 0; background: transparent; border: none; }
+    .clear-filters:hover { text-decoration: underline; text-underline-offset: .22em; }
+    .panels { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, .51fr); gap: 17px; align-items: start; }
+    .panel { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 19px 21px; min-width: 0; }
+    .panel h3 { font-size: 19px; font-weight: 730; letter-spacing: -.02em; }
+    .panel-desc { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 16px; }
+    .legend { display: flex; gap: 11px; color: var(--muted); font-size: 11px; }
+    .legend span::before { content: ''; display: inline-block; vertical-align: 1px; width: 7px; height: 7px; border-radius: 50%; background: var(--bar-global); margin-right: 5px; }
+    .legend span:first-child::before { background: var(--bar-cn); }
+    .chart { list-style: none; display: grid; padding: 0; margin: 0; gap: 2px; }
+    .chart-line { display: grid; grid-template-columns: minmax(128px, 1fr) minmax(50px, 1.2fr) 72px; gap: 10px; align-items: center; min-height: 37px; }
+    .chart-name { color: var(--ink); font-size: 13px; font-weight: 650; text-decoration: none; }
+    .chart-name:hover { text-decoration: underline; }
+    .chart-name span { color: var(--muted); font-size: 12px; font-weight: 400; }
+    .track { overflow: hidden; height: 10px; border-radius: 10px; background: #f0ecf4; }
+    .bar { display: block; height: 100%; border-radius: inherit; background: var(--bar-global); }
+    .chart-line.cn .bar { background: var(--bar-cn); }
+    .chart-value { text-align: right; white-space: nowrap; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .chart-axis { display: grid; grid-template-columns: minmax(128px, 1fr) minmax(50px, 1.2fr) 72px; gap: 10px; margin-block: 7px 2px; }
+    .chart-axis > div { grid-column: 2; display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+    .text-button { padding: 7px 0 4px; margin-top: 6px; color: var(--accent); background: transparent; border: 0; font-size: 13px; font-weight: 650; }
+    .text-button:hover { text-decoration: underline; }
+    .recommend { background: #f5f0fc; border-color: #e8dff5; }
+    .recommend .panel-desc { color: #625372; }
+    .choice-list { list-style: none; margin: 11px 0 0; padding: 0; display: grid; }
+    .choice-list li { padding: 13px 0; border-top: 1px solid #e1d8ef; }
+    .choice-list li:last-child { padding-bottom: 3px; }
+    .choice-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 9px; justify-content: space-between; }
+    .choice-head a { color: var(--violet-dark); text-decoration: none; font-size: 14px; font-weight: 750; }
+    .choice-head a:hover { text-decoration: underline; }
+    .choice-price { color: var(--accent); font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .choice-list p { margin-top: 6px; color: #51475b; font-size: 13px; line-height: 1.62; }
+    .mobile-nav { display: none; }
+    .preview-note { margin-bottom: 14px; border-left: 3px solid var(--bar-global); padding: 8px 11px; color: var(--muted); background: var(--accent-soft); font-size: 13px; line-height: 1.6; }
+    .rankings { margin-top: 38px; }
+    .rank-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .rank-card h3 { color: var(--violet-dark); }
+    .rank-list { list-style: none; margin: 10px 0 0; padding: 0; }
+    .rank-list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: 11px; padding-block: 12px; border-top: 1px solid var(--line); }
+    .rank-list li:last-child { padding-bottom: 1px; }
+    .rank-place { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 750; }
+    .rank-list li:first-child .rank-place { background: var(--violet-dark); color: white; }
+    .rank-head { display: flex; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; align-items: baseline; }
+    .rank-name { color: var(--ink); font-size: 14px; font-weight: 740; text-decoration: none; }
+    .rank-name:hover { color: var(--accent); text-decoration: underline; }
+    .rank-name span { color: var(--accent); font-size: 11px; }
+    .rank-price { color: var(--accent); font-size: 13px; font-weight: 740; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rank-price small { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .rank-list p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.62; }
+    .empty { padding: 17px 0 12px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .free-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .free-list a { border-radius: 8px; padding: 5px 8px; background: var(--green-soft); color: #235645; font-size: 12px; text-decoration: none; }
+    .ledger { margin-top: 38px; }
+    .ledger .section-title { justify-content: space-between; align-items: end; }
+    .ledger-tools { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+    .ledger .section-title .control { display: flex; align-items: center; gap: 8px; }
+    .table-shell { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 14px; }
+    th, td { text-align: left; padding: 13px 14px; vertical-align: top; overflow-wrap: anywhere; }
+    thead { background: #efedf1; color: #504c56; }
+    thead th { font-size: 12px; font-weight: 680; }
+    tbody :is(td, th) { border-top: 1px solid var(--line); line-height: 1.5; }
+    tbody th { font-weight: 740; }
+    tbody tr:target, tbody tr:focus { background: #f1e9fe; outline: none; }
+    tbody tr { scroll-margin-top: 12px; }
+    .plan-cell { color: var(--muted); display: block; margin-top: 4px; font-size: 12px; font-weight: 500; }
+    .region-tag { display: inline-block; margin-top: 6px; border-radius: 4px; padding: 2px 6px; background: var(--accent-soft); color: #543a7c; font-size: 10px; font-weight: 650; }
+    .region-tag.cn { background: var(--green-soft); color: #285b49; }
+    .money { display: block; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; font-weight: 750; }
+    .money small { color: var(--muted); font-size: 11px; font-weight: 500; }
+    .annual, .local-price { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; }
+    .details-text { color: var(--muted); font-size: 13px; }
+    .table-link { display: inline-block; font-size: 12px; }
+    .table-note { padding: 16px; }
+    .method { margin-block: 38px 45px; }
+    .method details { border-top: 1px solid var(--line); }
+    .method details:last-child { border-bottom: 1px solid var(--line); }
+    .method summary { padding: 12px 0; font-size: 14px; font-weight: 650; }
+    .method p { max-width: 76ch; padding: 0 0 13px 15px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    footer { border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 17px 23px; color: var(--muted); font-size: 12px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 880px) {
+      .wrap { width: calc(100% - 42px); }
+      .panels { grid-template-columns: minmax(0, 1fr) minmax(230px, .66fr); }
+      th, td { padding-inline: 9px; }
+    }
+    @media (max-width: 690px) {
+      .wrap { width: calc(100% - 30px); }
+      .topbar .wrap { min-height: 55px; }
+      .topbar nav { display: none; }
+      .hero { grid-template-columns: 1fr; padding-block: 35px 30px; gap: 19px; }
+      .intro { margin-top: 9px; }
+      .scope { margin-top: 13px; }
+      .mobile-nav { display: flex; flex-wrap: wrap; gap: 6px 15px; margin-top: 9px; }
+      .mobile-nav a { display: inline-flex; padding-block: 5px; color: var(--accent); font-weight: 650; }
+      .baseline { padding: 17px 18px; }
+      .baseline-grid { margin-top: 9px; }
+      .panels { grid-template-columns: 1fr; }
+      .rank-grid { grid-template-columns: 1fr; gap: 11px; }
+      .panel { padding: 15px 14px; }
+      .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 11px; }
+      .search-field { grid-column: 1 / -1; }
+      .search-field input { min-height: 42px; font-size: 16px; }
+      .control select { min-width: 121px; min-height: 39px; }
+      .filters .control select { min-width: 0; width: 100%; }
+      .filter-actions { min-height: 39px; align-content: center; }
+      .filter-actions .status { flex-basis: 100%; }
+      .chart-line { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 9px; padding-block: 5px; }
+      .chart-value { grid-column: 2; grid-row: 1; }
+      .track { grid-column: 1 / -1; grid-row: 2; height: 8px; }
+      .chart-axis { display: block; }
+      .chart-name { font-size: 12px; }
+      .chart-name span { font-size: 11px; }
+      table, tbody { display: block; }
+      thead, colgroup { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .72fr); padding: 12px 13px; border-bottom: 1px solid var(--line); }
+      tbody tr:last-child { border-bottom: 0; }
+      tbody :is(th, td) { border-top: 0; padding: 3px 0; min-width: 0; }
+      tbody td:nth-child(2) { text-align: right; }
+      tbody td:nth-child(n+3) { grid-column: 1 / -1; }
+      tbody .details-text::before { content: '额度与条件：'; }
+    }
+    @media (max-width: 370px) { .pill { padding-inline: 10px; } }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI 订阅指南</a>
+      <nav aria-label="页内导航"><a href="#compare">价格对比</a><a href="#rankings">性价比榜</a><a href="#plans">套餐明细</a><a href="#method">数据口径</a></nav>
+      <time class="date" datetime="2026-12-10">2026.12.10 核价</time>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title"><span>AI</span> 订阅对比</h1>
+        <p class="intro">从免费聊天到编程、查资料、做图。看看哪个套餐最适合你的用法，每月要花多少钱。</p>
+        <p class="scope"><span><strong id="brand-count" data-static><!-- pre-rendered:start -->30 个产品<!-- pre-rendered:end --></strong></span><span id="plan-count" data-static><!-- pre-rendered:start -->98 个套餐<!-- pre-rendered:end --></span><span>个人版</span></p>
+        <nav class="mobile-nav" aria-label="页内导航"><a href="#compare">价格对比 ↓</a><a href="#rankings">性价比榜 ↓</a><a href="#plans">套餐明细 ↓</a></nav>
+      </div>
+      <aside class="baseline" aria-labelledby="baseline-title">
+        <h2 id="baseline-title">常见预算</h2>
+        <div class="baseline-grid">
+          <div><strong>¥0</strong><p>在中国大陆，日常聊天先试 DeepSeek、千问或豆包</p></div>
+          <div><strong id="benchmark">≈ ¥133</strong><p>海外主力档每月参考<br>以 $20 美区月费折算</p></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-title">
+      <div class="section-title"><h2 id="compare-title">按用途选套餐</h2><p>同一用途下比较价格、主要权益和额度限制。</p></div>
+      <p id="preview-note" class="preview-note">静态预览可查看<a href="#rankings">性价比榜</a>和全部<a href="#plans">套餐明细</a>。如需筛选或切换年付，请下载文件并用支持脚本的浏览器打开。</p>
+      <div class="pill-row" role="group" aria-label="按用途筛选" id="scenes" data-interactive hidden>
+        <button type="button" class="pill" data-scene="all" aria-pressed="true">全部用途</button>
+        <button type="button" class="pill" data-scene="general" aria-pressed="false">通用聊天</button>
+        <button type="button" class="pill" data-scene="research" aria-pressed="false">搜索研究</button>
+        <button type="button" class="pill" data-scene="code" aria-pressed="false">编程开发</button>
+        <button type="button" class="pill" data-scene="office" aria-pressed="false">办公学习</button>
+        <button type="button" class="pill" data-scene="creative" aria-pressed="false">图片视频</button>
+      </div>
+      <div class="filters" data-interactive hidden>
+        <label class="control search-field">搜索产品或套餐<input id="search" type="search" placeholder="例如 ChatGPT、千问、Cursor" autocomplete="off" enterkeyhint="search"></label>
+        <label class="control">市场<select id="market"><option value="all">全部市场</option><option value="cn">中国大陆</option><option value="global">海外（美区价）</option></select></label>
+        <label class="control">每月预算<select id="budget"><option value="all">不限预算</option><option value="0">只看免费</option><option value="50">¥50 以内</option><option value="100">¥100 以内</option><option value="150">¥150 以内</option><option value="300">¥300 以内</option></select></label>
+        <label class="control">计费方式<select id="billing"><option value="month">优先看月付</option><option value="year">优先看年付折月</option></select></label>
+        <div class="filter-actions">
+          <p class="status" id="results" role="status"></p>
+          <a class="jump-link" id="results-link" href="#plans">看明细 ↓</a>
+          <button class="clear-filters" id="clear-filters" type="button" hidden>清空筛选</button>
+        </div>
+      </div>
+
+      <div class="panels">
+        <section class="panel" aria-labelledby="chart-title">
+          <div class="panel-head">
+            <div><h3 id="chart-title">月费对比</h3><p class="panel-desc" id="chart-note">常用付费档 · 人民币 / 月 · <a href="#plans">查看全部价格</a></p></div>
+            <div class="legend" id="chart-legend"><span>中国大陆</span><span>海外</span></div>
+          </div>
+          <div id="chart-body" data-static><!-- pre-rendered:start -->
+      <ul class="chart" aria-label="按月成本从低到高排列">
+        
+          <li class="chart-line cn">
+            <a class="chart-name" href="#qwen-go-advanced">千问 <span>千问Go! 高级</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:12.666666666666668%"></span></span>
+            <span class="chart-value">¥19</span>
+          </li>
+          <li class="chart-line global">
+            <a class="chart-name" href="#gemini-plus">Gemini <span>AI Plus · 400 GB</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:22.20383666666667%"></span></span>
+            <span class="chart-value">≈¥33.3</span>
+          </li>
+          <li class="chart-line cn">
+            <a class="chart-name" href="#kimi-go">Kimi <span>Go</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:32.666666666666664%"></span></span>
+            <span class="chart-value">¥49</span>
+          </li>
+          <li class="chart-line cn">
+            <a class="chart-name" href="#trae-lite">TRAE CN <span>Lite</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:32.666666666666664%"></span></span>
+            <span class="chart-value">¥49</span>
+          </li>
+          <li class="chart-line global">
+            <a class="chart-name" href="#microsoft-personal">Microsoft 365 <span>Personal</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:44.45217000000001%"></span></span>
+            <span class="chart-value">≈¥66.7</span>
+          </li>
+          <li class="chart-line global">
+            <a class="chart-name" href="#midjourney-basic">Midjourney <span>Basic</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:44.49666666666667%"></span></span>
+            <span class="chart-value">≈¥66.7</span>
+          </li>
+          <li class="chart-line global">
+            <a class="chart-name" href="#chatgpt-plus">ChatGPT <span>Plus</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:88.99333333333334%"></span></span>
+            <span class="chart-value">≈¥133.5</span>
+          </li>
+          <li class="chart-line global">
+            <a class="chart-name" href="#claude-pro">Claude <span>Pro</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:88.99333333333334%"></span></span>
+            <span class="chart-value">≈¥133.5</span>
+          </li>
+      </ul>
+      <div class="chart-axis" aria-hidden="true"><div><span>¥0</span><span>¥75</span><span>¥150</span></div></div><!-- pre-rendered:end --></div>
+          <button class="text-button" id="expand" type="button" aria-controls="chart-body" aria-expanded="false" hidden></button>
+        </section>
+        <aside class="panel recommend" aria-labelledby="value-title">
+          <h3 id="value-title">性价比怎么选</h3>
+          <p class="panel-desc" id="value-note" data-static><!-- pre-rendered:start -->先考虑免费能否满足需求，再看常用功能。<!-- pre-rendered:end --></p>
+          <div id="recommendations" data-static><!-- pre-rendered:start -->
+      <ul class="choice-list"><li><div class="choice-head"><a href="#deepseek-free">DeepSeek 网页 / App</a><span class="choice-price">免费</span></div><p>日常中文问答、推理和文件解读，先从免费档开始。</p></li><li><div class="choice-head"><a href="#chatgpt-plus">ChatGPT Plus</a><span class="choice-price">≈¥133.5 / 月</span></div><p>只订一个海外通用工具时，聊天、看文件、深度研究、出图和编程都能覆盖。</p></li><li><div class="choice-head"><a href="#gemini-pro">Gemini AI Pro</a><span class="choice-price">≈¥133.4 / 月</span></div><p>常用 Google 文档、Gemini Notebook 或需要云空间，5 TB 和工具一起用更划算。</p></li></ul><!-- pre-rendered:end --></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="rankings" id="rankings" aria-labelledby="rankings-title">
+      <div class="section-title"><h2 id="rankings-title">性价比榜</h2><p>每类前三，综合常见任务、月付价格和用量限制。海外价格为美区标价。</p></div>
+      <div class="rank-grid" id="rank-grid" data-static><!-- pre-rendered:start -->
+      <article class="panel rank-card">
+        <h3>聊天</h3>
+        <ol class="rank-list" role="list"><li>
+            <span class="rank-place" aria-label="第 1 名">1</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer" aria-label="DeepSeek 网页 / App 官方来源（新标签页）">DeepSeek 网页 / App <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">免费 <small>中国大陆</small></span>
+              </div>
+              <p>免费就能做中文问答、推理和文件解读，日常使用先试这一档。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 2 名">2</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Plus · 400 GB 官方来源（新标签页）">Gemini AI Plus · 400 GB <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">$4.99 / 月 <small>海外 · 约 ¥33.31</small></span>
+              </div>
+              <p>低价增加聊天用量，还附 400 GB 云盘，适合已经在用 Google 服务的人。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 3 名">3</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Plus 官方来源（新标签页）">ChatGPT Plus <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">$20 / 月 <small>海外 · 约 ¥133.49</small></span>
+              </div>
+              <p>每天除了聊天还要看文件、做研究或出图，一份订阅就能覆盖。</p>
+            </div>
+          </li></ol>
+      </article>
+      <article class="panel rank-card">
+        <h3>办公学习</h3>
+        <ol class="rank-list" role="list"><li>
+            <span class="rank-place" aria-label="第 1 名">1</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://apps.apple.com/cn/app/id6466733523" target="_blank" rel="noopener noreferrer" aria-label="千问Go! 高级 官方来源（新标签页）">千问Go! 高级 <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">¥19 / 月 <small>中国大陆</small></span>
+              </div>
+              <p>用入门档增加中文工作助理的任务额度，适合经常处理轻量办公任务。此为大陆 iOS 价。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 2 名">2</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini Free 官方来源（新标签页）">Gemini Free <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">免费 <small>海外</small></span>
+              </div>
+              <p>Gemini Notebook（原 NotebookLM）可根据上传的讲义和笔记整理重点、回答问题，轻量学习用免费额度即可。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 3 名">3</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Go 官方来源（新标签页）">Kimi Go <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">¥49 / 月 <small>中国大陆</small></span>
+              </div>
+              <p>常读长文档、做 PPT 或做深度研究时，月费可以同时覆盖这些任务。</p>
+            </div>
+          </li></ol>
+      </article>
+      <article class="panel rank-card">
+        <h3>写代码</h3>
+        <ol class="rank-list" role="list"><li>
+            <span class="rank-place" aria-label="第 1 名">1</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer" aria-label="GitHub Copilot Pro 官方来源（新标签页）">GitHub Copilot Pro <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">$10 / 月 <small>海外 · 约 ¥66.75</small></span>
+              </div>
+              <p>适合每天在 IDE 写代码的人，代码补全不限量，Agent 任务另耗积分。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 2 名">2</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Lite 官方来源（新标签页）">TRAE CN Lite <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">¥49 / 月 <small>中国大陆</small></span>
+              </div>
+              <p>国内 AI 编辑器，每月含 2,000 积分，适合轻量使用编程 Agent。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 3 名">3</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Claude Pro 官方来源（新标签页）">Claude Pro <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">$20 / 月 <small>海外 · 约 ¥133.49</small></span>
+              </div>
+              <p>订阅含 Claude Code，适合在终端改项目、跑测试；聊天和编程共用额度。</p>
+            </div>
+          </li></ol>
+      </article>
+      <article class="panel rank-card">
+        <h3>做图</h3>
+        <ol class="rank-list" role="list"><li>
+            <span class="rank-place" aria-label="第 1 名">1</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://www.adobe.com/products/firefly/plans.html?country=US&amp;locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly Free 官方来源（新标签页）">Adobe Firefly Free <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">免费 <small>海外</small></span>
+              </div>
+              <p>少量配图或试提示词，免费点数就能起步。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 2 名">2</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans" target="_blank" rel="noopener noreferrer" aria-label="Midjourney Basic 官方来源（新标签页）">Midjourney Basic <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">$10 / 月 <small>海外 · 约 ¥66.75</small></span>
+              </div>
+              <p>每月有 200 分钟快速生成时间，适合做风格插画、概念图或试不同画风。</p>
+            </div>
+          </li><li>
+            <span class="rank-place" aria-label="第 3 名">3</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="https://apps.apple.com/cn/app/id6503676563" target="_blank" rel="noopener noreferrer" aria-label="即梦 AI 会员 官方来源（新标签页）">即梦 AI 会员 <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">¥69 / 月 <small>中国大陆</small></span>
+              </div>
+              <p>常用中文提示词出图时，可用每月生成积分反复试稿，再按需做成短视频。此为大陆 iOS 价。</p>
+            </div>
+          </li></ol>
+      </article><!-- pre-rendered:end --></div>
+    </section>
+
+    <section class="ledger" id="plans" aria-labelledby="ledger-title">
+      <div class="section-title">
+        <h2 id="ledger-title">套餐明细</h2>
+        <div class="ledger-tools" data-interactive hidden>
+          <a class="jump-link" href="#compare">返回筛选 ↑</a>
+          <label class="control">排序<select id="sort"><option value="brand">按产品归类</option><option value="asc">月费从低到高</option><option value="desc">月费从高到低</option></select></label>
+        </div>
+      </div>
+      <div class="table-shell">
+        <table role="table" aria-labelledby="ledger-title">
+          <colgroup><col style="width:20%"><col style="width:16%"><col style="width:30%"><col style="width:25%"><col style="width:9%"></colgroup>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">产品 / 套餐</th><th scope="col" role="columnheader">原价 / 人民币估算</th><th scope="col" role="columnheader">主要权益</th><th scope="col" role="columnheader">额度与条件</th><th scope="col" role="columnheader">来源</th></tr></thead>
+          <tbody role="rowgroup" id="table-body" data-static><!-- pre-rendered:start -->
+      <tr id="deepseek-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">DeepSeek<span class="plan-cell">网页 / App</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">中文问答、深度思考、联网搜索、文件问答。</td>
+        <td role="cell" class="details-text">基础入口免费，API 单独计费。</td>
+        <td role="cell"><a class="table-link" href="https://deepseek.com/download/" target="_blank" rel="noopener noreferrer" aria-label="DeepSeek 网页 / App 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">免费档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">聊天、长文档阅读和搜索。</td>
+        <td role="cell" class="details-text">高级能力及额度有限。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/membership-credits" target="_blank" rel="noopener noreferrer" aria-label="Kimi 免费档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-go" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">Go</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥49<small> / 月</small></span><span class="annual">年付 ¥468</span></td>
+        <td role="cell">Kimi Office、深度研究，支持 1 个并行 Agent。</td>
+        <td role="cell" class="details-text">功能共用额度，Kimi Code 从 Plus 起。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Go 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">Plus</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥99<small> / 月</small></span><span class="annual">年付 ¥948</span></td>
+        <td role="cell">增加 Kimi Code、Agent 集群和 Office 用量。</td>
+        <td role="cell" class="details-text">官方 Agent 用量约为 Go 的 2 倍。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Plus 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">Pro</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥199<small> / 月</small></span><span class="annual">年付 ¥1,908</span></td>
+        <td role="cell">提高 Office、Agent 和编程用量。</td>
+        <td role="cell" class="details-text">官方 Agent 用量约为 Go 的 4 倍。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">Max</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥699<small> / 月</small></span><span class="annual">年付 ¥6,708</span></td>
+        <td role="cell">面向高频 Office 和编程工作。</td>
+        <td role="cell" class="details-text">官方 Agent 用量约为 Go 的 14 倍。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kimi-ultra" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Kimi<span class="plan-cell">Ultra</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥1,399<small> / 月</small></span><span class="annual">年付 ¥13,428</span></td>
+        <td role="cell">Kimi 个人高用量档。</td>
+        <td role="cell" class="details-text">官方 Agent 用量约为 Go 的 28 倍。</td>
+        <td role="cell"><a class="table-link" href="https://www.kimi.com/help/membership/membership-overview" target="_blank" rel="noopener noreferrer" aria-label="Kimi Ultra 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="doubao-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">豆包<span class="plan-cell">基础版</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">对话、语音、搜索、写作和日常多模态。</td>
+        <td role="cell" class="details-text">高级功能有免费体验额度。</td>
+        <td role="cell"><a class="table-link" href="https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html" target="_blank" rel="noopener noreferrer" aria-label="豆包 基础版 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="doubao-standard" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">豆包<span class="plan-cell">专业版 · 标准</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥68<small> / 月</small></span><span class="annual">年付 ¥688</span></td>
+        <td role="cell">增加办公与创作配额，享优先服务。</td>
+        <td role="cell" class="details-text">更多视频生成从加强档起。</td>
+        <td role="cell"><a class="table-link" href="https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html" target="_blank" rel="noopener noreferrer" aria-label="豆包 专业版 · 标准 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="doubao-enhanced" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">豆包<span class="plan-cell">专业版 · 加强</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥200<small> / 月</small></span><span class="annual">年付 ¥2,048</span></td>
+        <td role="cell">更高办公和创作额度，扩展视频生成能力。</td>
+        <td role="cell" class="details-text">官方用量约为标准档的 4 倍。</td>
+        <td role="cell"><a class="table-link" href="https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html" target="_blank" rel="noopener noreferrer" aria-label="豆包 专业版 · 加强 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="doubao-advanced" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">豆包<span class="plan-cell">专业版 · 高级</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥500<small> / 月</small></span><span class="annual">年付 ¥5,088</span></td>
+        <td role="cell">更高办公与视频生成用量。</td>
+        <td role="cell" class="details-text">官方用量约为标准档的 10 倍。</td>
+        <td role="cell"><a class="table-link" href="https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html" target="_blank" rel="noopener noreferrer" aria-label="豆包 专业版 · 高级 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="qwen-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">千问<span class="plan-cell">App 基础档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">日常对话、搜索、写作和图片辅助。</td>
+        <td role="cell" class="details-text">工作和创作会员的额度分开。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6466733523" target="_blank" rel="noopener noreferrer" aria-label="千问 App 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="qwen-go-advanced" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">千问<span class="plan-cell">千问Go! 高级</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥19<small> / 月</small></span><span class="annual">年付 ¥200</span></td>
+        <td role="cell">增加千问 App 内的工作助理额度。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价，创作会员单独计费。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6466733523" target="_blank" rel="noopener noreferrer" aria-label="千问 千问Go! 高级 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="qwen-go-elite" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">千问<span class="plan-cell">千问Go! 精英</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥49<small> / 月</small></span></td>
+        <td role="cell">工作助理可处理更多任务。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6466733523" target="_blank" rel="noopener noreferrer" aria-label="千问 千问Go! 精英 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="qwen-go-flagship" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">千问<span class="plan-cell">千问Go! 旗舰</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥128<small> / 月</small></span></td>
+        <td role="cell">工作助理更高额度。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6466733523" target="_blank" rel="noopener noreferrer" aria-label="千问 千问Go! 旗舰 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="yuanbao-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">腾讯元宝<span class="plan-cell">App 基础档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">问答、文件解读、微信公众号和视频号内容搜索。</td>
+        <td role="cell" class="details-text">适合搜微信生态内容，实际来源随查询变化。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6480446430" target="_blank" rel="noopener noreferrer" aria-label="腾讯元宝 App 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatglm-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">智谱清言<span class="plan-cell">App 基础档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">中文对话、写作与学习辅助。</td>
+        <td role="cell" class="details-text">高级能力及额度有限。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6450893458" target="_blank" rel="noopener noreferrer" aria-label="智谱清言 App 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatglm-vip" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">智谱清言<span class="plan-cell">VIP</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥79<small> / 月</small></span><span class="annual">年付 ¥859</span></td>
+        <td role="cell">解锁更多对话和 Agent 权益。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。GLM Coding Plan 单独售卖。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6450893458" target="_blank" rel="noopener noreferrer" aria-label="智谱清言 VIP 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatglm-svip" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">智谱清言<span class="plan-cell">SVIP</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥229<small> / 月</small></span></td>
+        <td role="cell">更高对话和 Agent 额度。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6450893458" target="_blank" rel="noopener noreferrer" aria-label="智谱清言 SVIP 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="trae-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">TRAE CN<span class="plan-cell">Free</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">AI IDE、代码编辑与开发辅助。</td>
+        <td role="cell" class="details-text">每月 500 积分。</td>
+        <td role="cell"><a class="table-link" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="trae-lite" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">TRAE CN<span class="plan-cell">Lite</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥49<small> / 月</small></span></td>
+        <td role="cell">适合日常使用 AI IDE 和编程 Agent。</td>
+        <td role="cell" class="details-text">每月 2,000 积分，按官网续费价。</td>
+        <td role="cell"><a class="table-link" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Lite 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="trae-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">TRAE CN<span class="plan-cell">Pro</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥99<small> / 月</small></span></td>
+        <td role="cell">适合较高频的代码生成和改动。</td>
+        <td role="cell" class="details-text">每月 4,000 积分，按官网续费价。</td>
+        <td role="cell"><a class="table-link" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="trae-pro-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">TRAE CN<span class="plan-cell">Pro+</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥239<small> / 月</small></span></td>
+        <td role="cell">面向更高频的编程 Agent 使用。</td>
+        <td role="cell" class="details-text">每月 12,000 积分。</td>
+        <td role="cell"><a class="table-link" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Pro+ 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="trae-ultra" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">TRAE CN<span class="plan-cell">Ultra</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥699<small> / 月</small></span></td>
+        <td role="cell">TRAE 国内版最高常规积分档。</td>
+        <td role="cell" class="details-text">每月 40,000 积分。</td>
+        <td role="cell"><a class="table-link" href="https://www.trae.cn/pricing" target="_blank" rel="noopener noreferrer" aria-label="TRAE CN Ultra 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="minimax-go" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">MiniMax Code<span class="plan-cell">M Plan Go</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥49<small> / 月</small></span><span class="annual">年付 ¥490</span></td>
+        <td role="cell">适合较轻量的 Agent、文件和编程任务。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6446482834" target="_blank" rel="noopener noreferrer" aria-label="MiniMax Code M Plan Go 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="minimax-explore" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">MiniMax Code<span class="plan-cell">M Plan Explore</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥119<small> / 月</small></span><span class="annual">年付 ¥1,188</span></td>
+        <td role="cell">增加 Agent 与编程任务用量。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6446482834" target="_blank" rel="noopener noreferrer" aria-label="MiniMax Code M Plan Explore 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="minimax-build" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">MiniMax Code<span class="plan-cell">M Plan Build</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥469<small> / 月</small></span><span class="annual">年付 ¥4,688</span></td>
+        <td role="cell">适合同时处理更多或更长的任务。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6446482834" target="_blank" rel="noopener noreferrer" aria-label="MiniMax Code M Plan Build 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="minimax-scale" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">MiniMax Code<span class="plan-cell">M Plan Scale</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥1,299<small> / 月</small></span></td>
+        <td role="cell">面向重度 Agent 和编程使用。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6446482834" target="_blank" rel="noopener noreferrer" aria-label="MiniMax Code M Plan Scale 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="workbuddy-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">腾讯 WorkBuddy<span class="plan-cell">免费档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">办公和编程工作流可小量试用。</td>
+        <td role="cell" class="details-text">每月 500 积分。</td>
+        <td role="cell"><a class="table-link" href="https://www.workbuddy.cn/docs/workbuddy/Pricing" target="_blank" rel="noopener noreferrer" aria-label="腾讯 WorkBuddy 免费档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="workbuddy-standard" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">腾讯 WorkBuddy<span class="plan-cell">标准</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥70<small> / 月</small></span><span class="annual">年付 ¥672</span></td>
+        <td role="cell">办公智能体，可与 WorkBuddy Code 共用积分。</td>
+        <td role="cell" class="details-text">每月基础 2,000 积分，官网自动续费价。</td>
+        <td role="cell"><a class="table-link" href="https://www.workbuddy.cn/docs/workbuddy/Pricing" target="_blank" rel="noopener noreferrer" aria-label="腾讯 WorkBuddy 标准 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="workbuddy-advanced" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">腾讯 WorkBuddy<span class="plan-cell">高级</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥140<small> / 月</small></span><span class="annual">年付 ¥1,344</span></td>
+        <td role="cell">提高办公和编程任务配额。</td>
+        <td role="cell" class="details-text">每月基础 4,000 积分，官网自动续费价。</td>
+        <td role="cell"><a class="table-link" href="https://www.workbuddy.cn/docs/workbuddy/Pricing" target="_blank" rel="noopener noreferrer" aria-label="腾讯 WorkBuddy 高级 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="workbuddy-flagship" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">腾讯 WorkBuddy<span class="plan-cell">旗舰</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥700<small> / 月</small></span><span class="annual">年付 ¥6,720</span></td>
+        <td role="cell">面向密集办公自动化和代码工作。</td>
+        <td role="cell" class="details-text">每月基础 20,000 积分，官网自动续费价。</td>
+        <td role="cell"><a class="table-link" href="https://www.workbuddy.cn/docs/workbuddy/Pricing" target="_blank" rel="noopener noreferrer" aria-label="腾讯 WorkBuddy 旗舰 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="ernie-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">百度文心<span class="plan-cell">App 基础档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">中文问答、搜索、写作与演示辅助。</td>
+        <td role="cell" class="details-text">含付费增值项目，按 App 内展示结算。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6446882473" target="_blank" rel="noopener noreferrer" aria-label="百度文心 App 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="spark-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">讯飞星火<span class="plan-cell">App 基础档</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">学习、学术阅读、翻译与日常问答。</td>
+        <td role="cell" class="details-text">个别增值工具另计。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6449919551" target="_blank" rel="noopener noreferrer" aria-label="讯飞星火 App 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="wps-vip" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">WPS AI<span class="plan-cell">WPS 大会员</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥32<small> / 月</small></span></td>
+        <td role="cell">嵌入 WPS 的 AI 写作、排版等办公能力。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 大会员价，功能与额度依版本。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id599852710?platform=vision" target="_blank" rel="noopener noreferrer" aria-label="WPS AI WPS 大会员 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="jimeng-member" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">即梦 AI<span class="plan-cell">即梦会员</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥69<small> / 月</small></span><span class="annual">年付 ¥659</span></td>
+        <td role="cell">图片、视频生成，每月会员积分、视频延长和去水印。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 标价，模型及任务消耗积分不同。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6503676563" target="_blank" rel="noopener noreferrer" aria-label="即梦 AI 即梦会员 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kling-gold" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">可灵 AI<span class="plan-cell">黄金会员</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥66<small> / 月</small></span></td>
+        <td role="cell">图生视频、文生视频等图片视频创作。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 连续包月价，生成使用灵感值。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6670396916" target="_blank" rel="noopener noreferrer" aria-label="可灵 AI 黄金会员 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="kling-platinum" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">可灵 AI<span class="plan-cell">铂金会员</span><span class="region-tag cn">中国大陆</span></th>
+        <td role="cell"><span class="money">¥268<small> / 月</small></span></td>
+        <td role="cell">更高用量的图片与视频制作。</td>
+        <td role="cell" class="details-text">中国大陆 iOS 连续包月价。</td>
+        <td role="cell"><a class="table-link" href="https://apps.apple.com/cn/app/id6670396916" target="_blank" rel="noopener noreferrer" aria-label="可灵 AI 铂金会员 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">日常问答，少量文件上传、图片、研究与编程。</td>
+        <td role="cell" class="details-text">模型和工具额度较低。</td>
+        <td role="cell"><a class="table-link" href="https://chatgpt.com/pricing/" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-go" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Go</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$8<small> / 月</small></span><span class="local-price">约 ¥53.4 / 月</span></td>
+        <td role="cell">更多消息、上传、出图和更长记忆。</td>
+        <td role="cell" class="details-text">地区价格会变，部分地区可能展示广告。</td>
+        <td role="cell"><a class="table-link" href="https://openai.com/index/introducing-chatgpt-go/" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Go 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Plus</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$20<small> / 月</small></span><span class="local-price">约 ¥133.49 / 月</span></td>
+        <td role="cell">高级推理、深度研究、文件和图像工具、Codex。</td>
+        <td role="cell" class="details-text">模型和工具分别限额，只有月付。</td>
+        <td role="cell"><a class="table-link" href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Plus 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-pro-100" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Pro 100</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$100<small> / 月</small></span><span class="local-price">约 ¥667.45 / 月</span></td>
+        <td role="cell">Pro 模型与更高的 Codex、研究用量。</td>
+        <td role="cell" class="details-text">Pro 的入门用量档，只有月付。</td>
+        <td role="cell"><a class="table-link" href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Pro 100 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-pro-200" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Pro 200</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$200<small> / 月</small></span><span class="local-price">约 ¥1,334.9 / 月</span></td>
+        <td role="cell">比 Pro 100 提供更高的 ChatGPT 和 Codex 用量。</td>
+        <td role="cell" class="details-text">按工具及模型计量，只有月付。</td>
+        <td role="cell"><a class="table-link" href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Pro 200 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="chatgpt-pro-500" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">ChatGPT<span class="plan-cell">Pro 500</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$500<small> / 月</small></span><span class="local-price">约 ¥3,337.25 / 月</span></td>
+        <td role="cell">最高个人常规用量档，额外提供 Ultrafast。</td>
+        <td role="cell" class="details-text">只有月付，具体模型额度见官方说明。</td>
+        <td role="cell"><a class="table-link" href="https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers" target="_blank" rel="noopener noreferrer" aria-label="ChatGPT Pro 500 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">Gemini 基础模型、Gemini Notebook（原 NotebookLM）基础用量。</td>
+        <td role="cell" class="details-text">较低的高级模型和生成工具额度。</td>
+        <td role="cell"><a class="table-link" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">AI Plus · 400 GB</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$4.99<small> / 月</small></span><span class="local-price">约 ¥33.31 / 月</span></td>
+        <td role="cell">提高 Gemini 与 Gemini Notebook 等工具用量，附 400 GB。</td>
+        <td role="cell" class="details-text">Gemini 4 Hydrogen，Neon 从 Pro 起。</td>
+        <td role="cell"><a class="table-link" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Plus · 400 GB 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-plus-2tb" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">AI Plus · 2 TB</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$9.99<small> / 月</small></span><span class="local-price">约 ¥66.68 / 月</span></td>
+        <td role="cell">AI Plus 权益附 2 TB Google One 存储。</td>
+        <td role="cell" class="details-text">主要增加存储容量。</td>
+        <td role="cell"><a class="table-link" href="https://one.google.com/about/plans?g1_landing_page=1" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Plus · 2 TB 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">AI Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$19.99<small> / 月</small></span><span class="local-price">约 ¥133.42 / 月</span><span class="annual">年付 $199.99</span></td>
+        <td role="cell">Gemini 4 Neon、Gemini Notebook、Flow、文档集成、5 TB。</td>
+        <td role="cell" class="details-text">各功能独立限额，捆绑权益因地区而异。</td>
+        <td role="cell"><a class="table-link" href="https://one.google.com/about/google-ai-plans/?gl=US&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-ultra-5x" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">AI Ultra 5×</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$99.99<small> / 月</small></span><span class="local-price">约 ¥667.38 / 月</span></td>
+        <td role="cell">更高用量、Gemini 4 Carbon 与 20 TB 存储。</td>
+        <td role="cell" class="details-text">Flow 和 Antigravity 的额度单独计算。</td>
+        <td role="cell"><a class="table-link" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Ultra 5× 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="gemini-ultra-20x" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Gemini<span class="plan-cell">AI Ultra 20×</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$199.99<small> / 月</small></span><span class="local-price">约 ¥1,334.83 / 月</span></td>
+        <td role="cell">更高用量、Gemini 4 Carbon 与 30 TB 存储。</td>
+        <td role="cell" class="details-text">部分捆绑权益因地区而异。</td>
+        <td role="cell"><a class="table-link" href="https://gemini.google/us/subscriptions/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Gemini AI Ultra 20× 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="claude-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Claude<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">对话、文本写作、文件分析和基础代码辅助。</td>
+        <td role="cell" class="details-text">可用模型与总额度较低。</td>
+        <td role="cell"><a class="table-link" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Claude Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="claude-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Claude<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$20<small> / 月</small></span><span class="local-price">约 ¥133.49 / 月</span><span class="annual">年付 $200</span></td>
+        <td role="cell">Claude Code、项目和更高聊天用量。</td>
+        <td role="cell" class="details-text">聊天与 Claude Code 共用订阅用量，受时段及周额度约束。</td>
+        <td role="cell"><a class="table-link" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Claude Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="claude-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Claude<span class="plan-cell">Max</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$100<small> / 月</small></span><span class="local-price">约 ¥667.45 / 月</span></td>
+        <td role="cell">提高会话和周额度，适合密集写作和编程。</td>
+        <td role="cell" class="details-text">约为 Pro 的 5 倍用量。</td>
+        <td role="cell"><a class="table-link" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Claude Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="claude-ultra" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Claude<span class="plan-cell">Ultra</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$200<small> / 月</small></span><span class="local-price">约 ¥1,334.9 / 月</span></td>
+        <td role="cell">Claude Code 与聊天的个人高用量档。</td>
+        <td role="cell" class="details-text">约为 Pro 的 10 倍周额度，已验证用户取消 5 小时额度上限。</td>
+        <td role="cell"><a class="table-link" href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Claude Ultra 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="perplexity-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Perplexity<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">带来源链接的搜索和问答。</td>
+        <td role="cell" class="details-text">高级搜索和文件上传额度较低。</td>
+        <td role="cell"><a class="table-link" href="https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you" target="_blank" rel="noopener noreferrer" aria-label="Perplexity Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="perplexity-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Perplexity<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$20<small> / 月</small></span><span class="local-price">约 ¥133.49 / 月</span><span class="annual">年付 $200</span></td>
+        <td role="cell">Pro Search、深度研究、多模型选择与文件上传。</td>
+        <td role="cell" class="details-text">研究和模型有用量限制，来源仍应查看原文。</td>
+        <td role="cell"><a class="table-link" href="https://www.perplexity.ai/hub" target="_blank" rel="noopener noreferrer" aria-label="Perplexity Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="perplexity-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Perplexity<span class="plan-cell">Max</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$200<small> / 月</small></span><span class="local-price">约 ¥1,334.9 / 月</span><span class="annual">年付 $2,000</span></td>
+        <td role="cell">面向高频调研，提供更高用量与高级模型。</td>
+        <td role="cell" class="details-text">年付仅网页可用。</td>
+        <td role="cell"><a class="table-link" href="https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max" target="_blank" rel="noopener noreferrer" aria-label="Perplexity Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="grok-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Grok / Grok Build<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">基础 Grok 聊天、图片及 Grok Build（原 Cursor）。</td>
+        <td role="cell" class="details-text">较低的共享额度。</td>
+        <td role="cell"><a class="table-link" href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer" aria-label="Grok / Grok Build Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="grok-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Grok / Grok Build<span class="plan-cell">Plus</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$8<small> / 月</small></span><span class="local-price">约 ¥53.4 / 月</span><span class="annual">年付 $80</span></td>
+        <td role="cell">Grok 聊天、图像生成、代码编辑与 X 权益。</td>
+        <td role="cell" class="details-text">周额度跨产品共享，Build 使用自家模型。</td>
+        <td role="cell"><a class="table-link" href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer" aria-label="Grok / Grok Build Plus 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="grok-premium" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Grok / Grok Build<span class="plan-cell">Premium</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$30<small> / 月</small></span><span class="local-price">约 ¥200.24 / 月</span><span class="annual">年付 $300</span></td>
+        <td role="cell">视频生成、云端编程 Agent、较高产品配额。</td>
+        <td role="cell" class="details-text">约为 Plus 的 4 倍用量，Build 第三方模型另计。</td>
+        <td role="cell"><a class="table-link" href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer" aria-label="Grok / Grok Build Premium 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="grok-super" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Grok / Grok Build<span class="plan-cell">Super</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$100<small> / 月</small></span><span class="local-price">约 ¥667.45 / 月</span><span class="annual">年付 $1,000</span></td>
+        <td role="cell">更高的 Grok、Build 和 X 组合配额。</td>
+        <td role="cell" class="details-text">约为 Plus 的 15 倍用量，部分项目按量另计。</td>
+        <td role="cell"><a class="table-link" href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer" aria-label="Grok / Grok Build Super 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="grok-ultra" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Grok / Grok Build<span class="plan-cell">Ultra</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$200<small> / 月</small></span><span class="local-price">约 ¥1,334.9 / 月</span><span class="annual">年付 $2,000</span></td>
+        <td role="cell">Grok、Build 和 X 的个人最高常规组合档。</td>
+        <td role="cell" class="details-text">约为 Plus 的 50 倍用量，部分项目按量另计。</td>
+        <td role="cell"><a class="table-link" href="https://docs.grok.com/x-subscription/pricing" target="_blank" rel="noopener noreferrer" aria-label="Grok / Grok Build Ultra 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="microsoft-personal" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Microsoft 365<span class="plan-cell">Personal</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$9.99<small> / 月</small></span><span class="local-price">约 ¥66.68 / 月</span><span class="annual">年付 $99.99</span></td>
+        <td role="cell">桌面版 Office、文档内 Copilot 与 1 TB OneDrive。</td>
+        <td role="cell" class="details-text">个人订阅，AI 功能有额度。</td>
+        <td role="cell"><a class="table-link" href="https://www.microsoft.com/en-us/copilot/solutions/individuals" target="_blank" rel="noopener noreferrer" aria-label="Microsoft 365 Personal 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="microsoft-family" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Microsoft 365<span class="plan-cell">Family</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$12.99<small> / 月</small></span><span class="local-price">约 ¥86.7 / 月</span><span class="annual">年付 $129.99</span></td>
+        <td role="cell">面向家庭共享 Office 和存储。</td>
+        <td role="cell" class="details-text">Office 可共享，Copilot 权益限订阅人。</td>
+        <td role="cell"><a class="table-link" href="https://www.microsoft.com/en-us/copilot/solutions/individuals" target="_blank" rel="noopener noreferrer" aria-label="Microsoft 365 Family 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="microsoft-premium" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Microsoft 365<span class="plan-cell">Premium</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$19.99<small> / 月</small></span><span class="local-price">约 ¥133.42 / 月</span><span class="annual">年付 $199.99</span></td>
+        <td role="cell">更多 Copilot 用量与高级研究功能。</td>
+        <td role="cell" class="details-text">Copilot 权益限订阅人。</td>
+        <td role="cell"><a class="table-link" href="https://www.microsoft.com/en-us/copilot/solutions/individuals" target="_blank" rel="noopener noreferrer" aria-label="Microsoft 365 Premium 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="microsoft-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Microsoft 365<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$99.99<small> / 月</small></span><span class="local-price">约 ¥667.38 / 月</span></td>
+        <td role="cell">个人版更高 Copilot 和办公 Agent 用量。</td>
+        <td role="cell" class="details-text">仅月付，部分功能分地区开放。</td>
+        <td role="cell"><a class="table-link" href="https://www.microsoft.com/en-us/copilot/solutions/individuals" target="_blank" rel="noopener noreferrer" aria-label="Microsoft 365 Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="github-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">GitHub Copilot<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">IDE 代码补全、聊天和基础 Agent。</td>
+        <td role="cell" class="details-text">有月度额度。</td>
+        <td role="cell"><a class="table-link" href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer" aria-label="GitHub Copilot Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="github-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">GitHub Copilot<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$10<small> / 月</small></span><span class="local-price">约 ¥66.75 / 月</span></td>
+        <td role="cell">不限量 IDE 补全，含代码聊天、评审和 Agent。</td>
+        <td role="cell" class="details-text">生成和 Agent 消耗 AI 积分，超额规则另见官方。</td>
+        <td role="cell"><a class="table-link" href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer" aria-label="GitHub Copilot Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="github-pro-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">GitHub Copilot<span class="plan-cell">Pro+</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$39<small> / 月</small></span><span class="local-price">约 ¥260.31 / 月</span></td>
+        <td role="cell">提高 AI 积分和高级模型使用空间。</td>
+        <td role="cell" class="details-text">补全不限量，Agent 单独计量。</td>
+        <td role="cell"><a class="table-link" href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer" aria-label="GitHub Copilot Pro+ 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="github-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">GitHub Copilot<span class="plan-cell">Max</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$100<small> / 月</small></span><span class="local-price">约 ¥667.45 / 月</span></td>
+        <td role="cell">面向重度开发的个人更高积分档。</td>
+        <td role="cell" class="details-text">补全不限量，Agent 单独计量。</td>
+        <td role="cell"><a class="table-link" href="https://docs.github.com/en/copilot/get-started/plans" target="_blank" rel="noopener noreferrer" aria-label="GitHub Copilot Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="midjourney-basic" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Midjourney<span class="plan-cell">Basic</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$10<small> / 月</small></span><span class="local-price">约 ¥66.75 / 月</span><span class="annual">年付 $96</span></td>
+        <td role="cell">适合偶尔生成风格插画和概念图。</td>
+        <td role="cell" class="details-text">每月 200 分钟 Fast GPU，无 Relax 出图。</td>
+        <td role="cell"><a class="table-link" href="https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans" target="_blank" rel="noopener noreferrer" aria-label="Midjourney Basic 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="midjourney-standard" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Midjourney<span class="plan-cell">Standard</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$30<small> / 月</small></span><span class="local-price">约 ¥200.24 / 月</span><span class="annual">年付 $288</span></td>
+        <td role="cell">Relax 模式不限量出图，每月 15 小时 Fast GPU。</td>
+        <td role="cell" class="details-text">Relax 速度受排队影响。</td>
+        <td role="cell"><a class="table-link" href="https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans" target="_blank" rel="noopener noreferrer" aria-label="Midjourney Standard 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="midjourney-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Midjourney<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$60<small> / 月</small></span><span class="local-price">约 ¥400.47 / 月</span><span class="annual">年付 $576</span></td>
+        <td role="cell">提升快速队列额度，增加隐身模式和 Relax 标清视频。</td>
+        <td role="cell" class="details-text">每月 30 小时 Fast GPU。</td>
+        <td role="cell"><a class="table-link" href="https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans" target="_blank" rel="noopener noreferrer" aria-label="Midjourney Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="midjourney-mega" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Midjourney<span class="plan-cell">Mega</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$120<small> / 月</small></span><span class="local-price">约 ¥800.94 / 月</span><span class="annual">年付 $1,152</span></td>
+        <td role="cell">面向更高频的图片和短视频创作。</td>
+        <td role="cell" class="details-text">每月 60 小时 Fast GPU。</td>
+        <td role="cell"><a class="table-link" href="https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans" target="_blank" rel="noopener noreferrer" aria-label="Midjourney Mega 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="poe-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Poe<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">用共享点数试用多个模型。</td>
+        <td role="cell" class="details-text">免费点数每日重置，部分高级模型限订阅用户。</td>
+        <td role="cell"><a class="table-link" href="https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs/" target="_blank" rel="noopener noreferrer" aria-label="Poe Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="poe-entry" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Poe<span class="plan-cell">订阅起步档</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$4.99<small> / 月 起</small></span><span class="local-price">约 ¥33.31 / 月 起</span></td>
+        <td role="cell">用同一账号访问多家模型，按点数使用。</td>
+        <td role="cell" class="details-text">此为起步价；不同模型扣点和可售档位不同。</td>
+        <td role="cell"><a class="table-link" href="https://help.poe.com/hc/en-us/articles/19945140063636-Poe-Purchases-FAQs" target="_blank" rel="noopener noreferrer" aria-label="Poe 订阅起步档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="runway-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Runway<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">视频生成和编辑工具入门。</td>
+        <td role="cell" class="details-text">125 点一次性发放，按月不补充。</td>
+        <td role="cell"><a class="table-link" href="https://runway.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Runway Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="runway-standard" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Runway<span class="plan-cell">Standard</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$15<small> / 月</small></span><span class="local-price">约 ¥100.12 / 月</span><span class="annual">年付 $144</span></td>
+        <td role="cell">适合短视频制作，扩展生成和导出。</td>
+        <td role="cell" class="details-text">每月 625 点。</td>
+        <td role="cell"><a class="table-link" href="https://runway.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Runway Standard 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="runway-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Runway<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$35<small> / 月</small></span><span class="local-price">约 ¥233.61 / 月</span><span class="annual">年付 $336</span></td>
+        <td role="cell">更高的生成配额，适合经常制作短视频。</td>
+        <td role="cell" class="details-text">每月 2,250 点。</td>
+        <td role="cell"><a class="table-link" href="https://runway.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Runway Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="runway-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Runway<span class="plan-cell">Max</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$95<small> / 月</small></span><span class="local-price">约 ¥634.08 / 月</span><span class="annual">年付 $912</span></td>
+        <td role="cell">面向高频视频制作。</td>
+        <td role="cell" class="details-text">每月 9,500 点，支持结转 1 个月。</td>
+        <td role="cell"><a class="table-link" href="https://runway.com/pricing" target="_blank" rel="noopener noreferrer" aria-label="Runway Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="firefly-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Adobe Firefly<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">基础图片生成与部分生成式工具。</td>
+        <td role="cell" class="details-text">免费点数有限。</td>
+        <td role="cell"><a class="table-link" href="https://www.adobe.com/products/firefly/plans.html?country=US&amp;locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="firefly-standard" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Adobe Firefly<span class="plan-cell">Standard</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$9.99<small> / 月</small></span><span class="local-price">约 ¥66.68 / 月</span></td>
+        <td role="cell">图片生成及部分视频、音频能力，适配 Adobe 工作流。</td>
+        <td role="cell" class="details-text">每月 2,000 生成点数。</td>
+        <td role="cell"><a class="table-link" href="https://www.adobe.com/products/firefly/plans.html?country=US&amp;locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly Standard 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="firefly-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Adobe Firefly<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$19.99<small> / 月</small></span><span class="local-price">约 ¥133.42 / 月</span></td>
+        <td role="cell">更高的视频、音频和图像生成额度。</td>
+        <td role="cell" class="details-text">每月 4,000 生成点数。</td>
+        <td role="cell"><a class="table-link" href="https://www.adobe.com/products/firefly/plans.html?country=US&amp;locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="firefly-pro-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Adobe Firefly<span class="plan-cell">Pro Plus</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$49.99<small> / 月</small></span><span class="local-price">约 ¥333.66 / 月</span></td>
+        <td role="cell">面向更频繁的多媒体生成。</td>
+        <td role="cell" class="details-text">每月 10,000 生成点数。</td>
+        <td role="cell"><a class="table-link" href="https://www.adobe.com/products/firefly/plans.html?country=US&amp;locale=en_US" target="_blank" rel="noopener noreferrer" aria-label="Adobe Firefly Pro Plus 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="genspark-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Genspark<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">轻量尝试 AI 调研、演示文稿、表格等工具。</td>
+        <td role="cell" class="details-text">免费额度有限。</td>
+        <td role="cell"><a class="table-link" href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener noreferrer" aria-label="Genspark Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="genspark-plus" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Genspark<span class="plan-cell">Plus</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$24.99<small> / 月</small></span><span class="local-price">约 ¥166.8 / 月</span><span class="annual">年付 $239.99</span></td>
+        <td role="cell">更适合经常生成幻灯片、文档和会议纪要。</td>
+        <td role="cell" class="details-text">按功能及用量政策消耗积分。</td>
+        <td role="cell"><a class="table-link" href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener noreferrer" aria-label="Genspark Plus 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="genspark-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Genspark<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$249.99<small> / 月</small></span><span class="local-price">约 ¥1,668.56 / 月</span><span class="annual">年付 $2,399.99</span></td>
+        <td role="cell">面向高频的长任务和内容制作。</td>
+        <td role="cell" class="details-text">具体用量按权益表计算。</td>
+        <td role="cell"><a class="table-link" href="https://www.genspark.ai/helpcenter/membership-plans" target="_blank" rel="noopener noreferrer" aria-label="Genspark Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="manus-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Manus<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">尝试多步调研和自动化任务。</td>
+        <td role="cell" class="details-text">可用积分及并行任务数有限。</td>
+        <td role="cell"><a class="table-link" href="https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus" target="_blank" rel="noopener noreferrer" aria-label="Manus Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="manus-pro-4k" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Manus<span class="plan-cell">Pro · 4,000 点</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$20<small> / 月</small></span><span class="local-price">约 ¥133.49 / 月</span></td>
+        <td role="cell">增加 Agent 任务和自动化用量。</td>
+        <td role="cell" class="details-text">任务越复杂，可能消耗更多积分。</td>
+        <td role="cell"><a class="table-link" href="https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus" target="_blank" rel="noopener noreferrer" aria-label="Manus Pro · 4,000 点 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="manus-pro-8k" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Manus<span class="plan-cell">Pro · 8,000 点</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$40<small> / 月</small></span><span class="local-price">约 ¥266.98 / 月</span></td>
+        <td role="cell">适合更频繁的自动化和研究。</td>
+        <td role="cell" class="details-text">按 Agent 工作量扣减。</td>
+        <td role="cell"><a class="table-link" href="https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus" target="_blank" rel="noopener noreferrer" aria-label="Manus Pro · 8,000 点 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="mistral-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Mistral Vibe<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">原 Le Chat 的聊天、联网搜索和编程入口。</td>
+        <td role="cell" class="details-text">可用额度有限。</td>
+        <td role="cell"><a class="table-link" href="https://mistral.ai/pricing/" target="_blank" rel="noopener noreferrer" aria-label="Mistral Vibe Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="mistral-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Mistral Vibe<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$14.99<small> / 月</small></span><span class="local-price">约 ¥100.05 / 月</span></td>
+        <td role="cell">提高聊天、搜索和编程 Agent 用量。</td>
+        <td role="cell" class="details-text">各工具用量规则见官方。</td>
+        <td role="cell"><a class="table-link" href="https://mistral.ai/pricing/" target="_blank" rel="noopener noreferrer" aria-label="Mistral Vibe Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="devin-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Devin Desktop<span class="plan-cell">Free</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">编程编辑器，原 Windsurf。</td>
+        <td role="cell" class="details-text">模型与 Agent 有免费用量限制。</td>
+        <td role="cell"><a class="table-link" href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer" aria-label="Devin Desktop Free 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="devin-pro" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Devin Desktop<span class="plan-cell">Pro</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$20<small> / 月</small></span><span class="local-price">约 ¥133.49 / 月</span></td>
+        <td role="cell">多家模型和云端编程 Agent。</td>
+        <td role="cell" class="details-text">用量按日和周等窗口限制。</td>
+        <td role="cell"><a class="table-link" href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer" aria-label="Devin Desktop Pro 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="devin-max" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Devin Desktop<span class="plan-cell">Max</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$200<small> / 月</small></span><span class="local-price">约 ¥1,334.9 / 月</span></td>
+        <td role="cell">面向更密集的本地和云端编程任务。</td>
+        <td role="cell" class="details-text">具体额度和超额规则见官方。</td>
+        <td role="cell"><a class="table-link" href="https://devin.ai/pricing" target="_blank" rel="noopener noreferrer" aria-label="Devin Desktop Max 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="meta-free" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Meta AI<span class="plan-cell">Meta AI 基础档</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">免费</span></td>
+        <td role="cell">在支持地区使用 Meta AI 问答和基础创作。</td>
+        <td role="cell" class="details-text">功能依地区和账号开放。</td>
+        <td role="cell"><a class="table-link" href="https://www.meta.com/meta-one-plans/" target="_blank" rel="noopener noreferrer" aria-label="Meta AI Meta AI 基础档 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="meta-core" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Meta AI<span class="plan-cell">Meta One Core</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$7.99<small> / 月</small></span><span class="local-price">约 ¥53.33 / 月</span></td>
+        <td role="cell">增加图片和视频生成用量。</td>
+        <td role="cell" class="details-text">部分社交应用权益按地区和账号提供。</td>
+        <td role="cell"><a class="table-link" href="https://www.meta.com/meta-one-plans/" target="_blank" rel="noopener noreferrer" aria-label="Meta AI Meta One Core 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>
+      <tr id="meta-premium" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">Meta AI<span class="plan-cell">Meta One Premium</span><span class="region-tag global">海外 · 美区价</span></th>
+        <td role="cell"><span class="money">$19.99<small> / 月</small></span><span class="local-price">约 ¥133.42 / 月</span></td>
+        <td role="cell">更高图片和视频创作用量。</td>
+        <td role="cell" class="details-text">仅在支持地区开放。</td>
+        <td role="cell"><a class="table-link" href="https://www.meta.com/meta-one-plans/" target="_blank" rel="noopener noreferrer" aria-label="Meta AI Meta One Premium 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr><!-- pre-rendered:end --></tbody>
+        </table>
+        <p class="empty table-note" id="table-empty" hidden>没有符合条件的套餐。试试其他关键词，或调整上方筛选。</p>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="section-title"><h2 id="method-title">数据口径</h2></div>
+      <details open><summary>标价、汇率与年付</summary><p>核价日期为 2026 年 12 月 10 日。海外用美区网页标价，人民币按 1 USD ≈ 6.6745 CNY 折算，未计税费、银行手续费和首期活动。切换年付后，已核实的年价按年费 ÷ 12 比较，需一次支付全年费用。其余套餐沿用月价。<br><a href="https://www.uobgroup.com/assets/web-resources/research/pdf/MO_261210.pdf#page=5" target="_blank" rel="noopener noreferrer">汇率来源 · UOB 12 月 10 日市场报告</a></p></details>
+      <details><summary>购买地区、免费版与额外收费</summary><p>“中国大陆”表示有面向大陆的入口。“海外”按美区公开价格收录，购买前请核对地区、账号资格和结算页。ChatGPT、Claude 和 Gemini 的官方支持地区名单均未列中国大陆。免费代表基础入口可用，部分功能另限量或收费。API、额外积分和超额费用以各家规则为准。<br><a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" target="_blank" rel="noopener noreferrer">ChatGPT 支持地区</a> · <a href="https://www.anthropic.com/legal/supported-regions" target="_blank" rel="noopener noreferrer">Claude 支持地区</a> · <a href="https://support.google.com/gemini/answer/16275805" target="_blank" rel="noopener noreferrer">Gemini 支持地区与额度</a></p></details>
+      <details><summary>怎样判断性价比</summary><p>优先看免费版能否完成任务，其次看付费档是否提供实际需要的功能或额度。推荐结合用途、标价、工作流和已知限制。不同平台的积分、消息上限与模型等级各自计量。</p></details>
+    </section>
+  </main>
+
+  <footer><div class="wrap"><span>个人 AI 套餐价格快照 · 2026 年 12 月 10 日</span><a href="#top">回到顶部 ↑</a></div></footer>
+
+  <!-- The default content in data-static elements is pre-rendered from this catalog. -->
+  <script>
+  const EXCHANGE_RATE = 6.6745;
+  const stores = 'https://apps.apple.com/cn/app/';
+
+  // Each entry inherits its product's market and source unless a plan provides a more specific link.
+  // Plan fields: key, name, monthly price, annual total, uses, benefits, conditions, optional source.
+  const catalog = [
+    ['deepseek', 'DeepSeek', 'cn', 'https://deepseek.com/download/', [
+      ['free', '网页 / App', 0, null, 'general research code office', '中文问答、深度思考、联网搜索、文件问答。', '基础入口免费，API 单独计费。']
+    ]],
+    ['kimi', 'Kimi', 'cn', 'https://www.kimi.com/help/membership/membership-overview', [
+      ['free', '免费档', 0, null, 'general office research', '聊天、长文档阅读和搜索。', '高级能力及额度有限。', 'https://www.kimi.com/membership-credits'],
+      ['go', 'Go', 49, 468, 'general office research', 'Kimi Office、深度研究，支持 1 个并行 Agent。', '功能共用额度，Kimi Code 从 Plus 起。'],
+      ['plus', 'Plus', 99, 948, 'general office research code', '增加 Kimi Code、Agent 集群和 Office 用量。', '官方 Agent 用量约为 Go 的 2 倍。'],
+      ['pro', 'Pro', 199, 1908, 'general office research code', '提高 Office、Agent 和编程用量。', '官方 Agent 用量约为 Go 的 4 倍。'],
+      ['max', 'Max', 699, 6708, 'general office research code', '面向高频 Office 和编程工作。', '官方 Agent 用量约为 Go 的 14 倍。'],
+      ['ultra', 'Ultra', 1399, 13428, 'general office research code', 'Kimi 个人高用量档。', '官方 Agent 用量约为 Go 的 28 倍。']
+    ]],
+    ['doubao', '豆包', 'cn', 'https://lf9-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/grace_legal/doubao_member_copywrite_for_ai.html', [
+      ['free', '基础版', 0, null, 'general office research creative', '对话、语音、搜索、写作和日常多模态。', '高级功能有免费体验额度。'],
+      ['standard', '专业版 · 标准', 68, 688, 'general office research creative', '增加办公与创作配额，享优先服务。', '更多视频生成从加强档起。'],
+      ['enhanced', '专业版 · 加强', 200, 2048, 'general office research creative', '更高办公和创作额度，扩展视频生成能力。', '官方用量约为标准档的 4 倍。'],
+      ['advanced', '专业版 · 高级', 500, 5088, 'general office research creative', '更高办公与视频生成用量。', '官方用量约为标准档的 10 倍。']
+    ]],
+    ['qwen', '千问', 'cn', stores + 'id6466733523', [
+      ['free', 'App 基础档', 0, null, 'general research office creative', '日常对话、搜索、写作和图片辅助。', '工作和创作会员的额度分开。'],
+      ['go-advanced', '千问Go! 高级', 19, 200, 'office', '增加千问 App 内的工作助理额度。', '中国大陆 iOS 标价，创作会员单独计费。'],
+      ['go-elite', '千问Go! 精英', 49, null, 'office', '工作助理可处理更多任务。', '中国大陆 iOS 标价。'],
+      ['go-flagship', '千问Go! 旗舰', 128, null, 'office', '工作助理更高额度。', '中国大陆 iOS 标价。']
+    ]],
+    ['yuanbao', '腾讯元宝', 'cn', stores + 'id6480446430', [
+      ['free', 'App 基础档', 0, null, 'general research office', '问答、文件解读、微信公众号和视频号内容搜索。', '适合搜微信生态内容，实际来源随查询变化。']
+    ]],
+    ['chatglm', '智谱清言', 'cn', stores + 'id6450893458', [
+      ['free', 'App 基础档', 0, null, 'general office', '中文对话、写作与学习辅助。', '高级能力及额度有限。'],
+      ['vip', 'VIP', 79, 859, 'general office', '解锁更多对话和 Agent 权益。', '中国大陆 iOS 标价。GLM Coding Plan 单独售卖。'],
+      ['svip', 'SVIP', 229, null, 'general office', '更高对话和 Agent 额度。', '中国大陆 iOS 标价。']
+    ]],
+    ['trae', 'TRAE CN', 'cn', 'https://www.trae.cn/pricing', [
+      ['free', 'Free', 0, null, 'code', 'AI IDE、代码编辑与开发辅助。', '每月 500 积分。'],
+      ['lite', 'Lite', 49, null, 'code', '适合日常使用 AI IDE 和编程 Agent。', '每月 2,000 积分，按官网续费价。'],
+      ['pro', 'Pro', 99, null, 'code', '适合较高频的代码生成和改动。', '每月 4,000 积分，按官网续费价。'],
+      ['pro-plus', 'Pro+', 239, null, 'code', '面向更高频的编程 Agent 使用。', '每月 12,000 积分。'],
+      ['ultra', 'Ultra', 699, null, 'code', 'TRAE 国内版最高常规积分档。', '每月 40,000 积分。']
+    ]],
+    ['minimax', 'MiniMax Code', 'cn', stores + 'id6446482834', [
+      ['go', 'M Plan Go', 49, 490, 'code research office', '适合较轻量的 Agent、文件和编程任务。', '中国大陆 iOS 标价。'],
+      ['explore', 'M Plan Explore', 119, 1188, 'code research office', '增加 Agent 与编程任务用量。', '中国大陆 iOS 标价。'],
+      ['build', 'M Plan Build', 469, 4688, 'code research office', '适合同时处理更多或更长的任务。', '中国大陆 iOS 标价。'],
+      ['scale', 'M Plan Scale', 1299, null, 'code research office', '面向重度 Agent 和编程使用。', '中国大陆 iOS 标价。']
+    ]],
+    ['workbuddy', '腾讯 WorkBuddy', 'cn', 'https://www.workbuddy.cn/docs/workbuddy/Pricing', [
+      ['free', '免费档', 0, null, 'code office', '办公和编程工作流可小量试用。', '每月 500 积分。'],
+      ['standard', '标准', 70, 672, 'code office', '办公智能体，可与 WorkBuddy Code 共用积分。', '每月基础 2,000 积分，官网自动续费价。'],
+      ['advanced', '高级', 140, 1344, 'code office', '提高办公和编程任务配额。', '每月基础 4,000 积分，官网自动续费价。'],
+      ['flagship', '旗舰', 700, 6720, 'code office', '面向密集办公自动化和代码工作。', '每月基础 20,000 积分，官网自动续费价。']
+    ]],
+    ['ernie', '百度文心', 'cn', stores + 'id6446882473', [
+      ['free', 'App 基础档', 0, null, 'general research office', '中文问答、搜索、写作与演示辅助。', '含付费增值项目，按 App 内展示结算。']
+    ]],
+    ['spark', '讯飞星火', 'cn', stores + 'id6449919551', [
+      ['free', 'App 基础档', 0, null, 'general research office', '学习、学术阅读、翻译与日常问答。', '个别增值工具另计。']
+    ]],
+    ['wps', 'WPS AI', 'cn', stores + 'id599852710?platform=vision', [
+      ['vip', 'WPS 大会员', 32, null, 'office', '嵌入 WPS 的 AI 写作、排版等办公能力。', '中国大陆 iOS 大会员价，功能与额度依版本。']
+    ]],
+    ['jimeng', '即梦 AI', 'cn', stores + 'id6503676563', [
+      ['member', '即梦会员', 69, 659, 'creative', '图片、视频生成，每月会员积分、视频延长和去水印。', '中国大陆 iOS 标价，模型及任务消耗积分不同。']
+    ]],
+    ['kling', '可灵 AI', 'cn', stores + 'id6670396916', [
+      ['gold', '黄金会员', 66, null, 'creative', '图生视频、文生视频等图片视频创作。', '中国大陆 iOS 连续包月价，生成使用灵感值。'],
+      ['platinum', '铂金会员', 268, null, 'creative', '更高用量的图片与视频制作。', '中国大陆 iOS 连续包月价。']
+    ]],
+    ['chatgpt', 'ChatGPT', 'global', 'https://chatgpt.com/pricing/', [
+      ['free', 'Free', 0, null, 'general research code office creative', '日常问答，少量文件上传、图片、研究与编程。', '模型和工具额度较低。'],
+      ['go', 'Go', 8, null, 'general office creative', '更多消息、上传、出图和更长记忆。', '地区价格会变，部分地区可能展示广告。', 'https://openai.com/index/introducing-chatgpt-go/'],
+      ['plus', 'Plus', 20, null, 'general research code office creative', '高级推理、深度研究、文件和图像工具、Codex。', '模型和工具分别限额，只有月付。', 'https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus'],
+      ['pro-100', 'Pro 100', 100, null, 'general research code office creative', 'Pro 模型与更高的 Codex、研究用量。', 'Pro 的入门用量档，只有月付。', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers'],
+      ['pro-200', 'Pro 200', 200, null, 'general research code office creative', '比 Pro 100 提供更高的 ChatGPT 和 Codex 用量。', '按工具及模型计量，只有月付。', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers'],
+      ['pro-500', 'Pro 500', 500, null, 'general research code office creative', '最高个人常规用量档，额外提供 Ultrafast。', '只有月付，具体模型额度见官方说明。', 'https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers']
+    ]],
+    ['gemini', 'Gemini', 'global', 'https://gemini.google/us/subscriptions/?hl=en', [
+      ['free', 'Free', 0, null, 'general research code office creative', 'Gemini 基础模型、Gemini Notebook（原 NotebookLM）基础用量。', '较低的高级模型和生成工具额度。'],
+      ['plus', 'AI Plus · 400 GB', 4.99, null, 'general research office creative', '提高 Gemini 与 Gemini Notebook 等工具用量，附 400 GB。', 'Gemini 4 Hydrogen，Neon 从 Pro 起。'],
+      ['plus-2tb', 'AI Plus · 2 TB', 9.99, null, 'general research office creative', 'AI Plus 权益附 2 TB Google One 存储。', '主要增加存储容量。', 'https://one.google.com/about/plans?g1_landing_page=1'],
+      ['pro', 'AI Pro', 19.99, 199.99, 'general research code office creative', 'Gemini 4 Neon、Gemini Notebook、Flow、文档集成、5 TB。', '各功能独立限额，捆绑权益因地区而异。', 'https://one.google.com/about/google-ai-plans/?gl=US&hl=en'],
+      ['ultra-5x', 'AI Ultra 5×', 99.99, null, 'general research code office creative', '更高用量、Gemini 4 Carbon 与 20 TB 存储。', 'Flow 和 Antigravity 的额度单独计算。'],
+      ['ultra-20x', 'AI Ultra 20×', 199.99, null, 'general research code office creative', '更高用量、Gemini 4 Carbon 与 30 TB 存储。', '部分捆绑权益因地区而异。']
+    ]],
+    ['claude', 'Claude', 'global', 'https://claude.com/pricing', [
+      ['free', 'Free', 0, null, 'general research code office', '对话、文本写作、文件分析和基础代码辅助。', '可用模型与总额度较低。'],
+      ['pro', 'Pro', 20, 200, 'general research code office', 'Claude Code、项目和更高聊天用量。', '聊天与 Claude Code 共用订阅用量，受时段及周额度约束。'],
+      ['max', 'Max', 100, null, 'general research code office', '提高会话和周额度，适合密集写作和编程。', '约为 Pro 的 5 倍用量。'],
+      ['ultra', 'Ultra', 200, null, 'general research code office', 'Claude Code 与聊天的个人高用量档。', '约为 Pro 的 10 倍周额度，已验证用户取消 5 小时额度上限。']
+    ]],
+    ['perplexity', 'Perplexity', 'global', 'https://www.perplexity.ai/hub', [
+      ['free', 'Free', 0, null, 'research', '带来源链接的搜索和问答。', '高级搜索和文件上传额度较低。', 'https://www.perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you'],
+      ['pro', 'Pro', 20, 200, 'research office', 'Pro Search、深度研究、多模型选择与文件上传。', '研究和模型有用量限制，来源仍应查看原文。'],
+      ['max', 'Max', 200, 2000, 'research office', '面向高频调研，提供更高用量与高级模型。', '年付仅网页可用。', 'https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max']
+    ]],
+    ['grok', 'Grok / Grok Build', 'global', 'https://docs.grok.com/x-subscription/pricing', [
+      ['free', 'Free', 0, null, 'general research code creative', '基础 Grok 聊天、图片及 Grok Build（原 Cursor）。', '较低的共享额度。'],
+      ['plus', 'Plus', 8, 80, 'general research code creative', 'Grok 聊天、图像生成、代码编辑与 X 权益。', '周额度跨产品共享，Build 使用自家模型。'],
+      ['premium', 'Premium', 30, 300, 'general research code creative', '视频生成、云端编程 Agent、较高产品配额。', '约为 Plus 的 4 倍用量，Build 第三方模型另计。'],
+      ['super', 'Super', 100, 1000, 'general research code creative', '更高的 Grok、Build 和 X 组合配额。', '约为 Plus 的 15 倍用量，部分项目按量另计。'],
+      ['ultra', 'Ultra', 200, 2000, 'general research code creative', 'Grok、Build 和 X 的个人最高常规组合档。', '约为 Plus 的 50 倍用量，部分项目按量另计。']
+    ]],
+    ['microsoft', 'Microsoft 365', 'global', 'https://www.microsoft.com/en-us/copilot/solutions/individuals', [
+      ['personal', 'Personal', 9.99, 99.99, 'office', '桌面版 Office、文档内 Copilot 与 1 TB OneDrive。', '个人订阅，AI 功能有额度。'],
+      ['family', 'Family', 12.99, 129.99, 'office', '面向家庭共享 Office 和存储。', 'Office 可共享，Copilot 权益限订阅人。'],
+      ['premium', 'Premium', 19.99, 199.99, 'office research', '更多 Copilot 用量与高级研究功能。', 'Copilot 权益限订阅人。'],
+      ['pro', 'Pro', 99.99, null, 'office research', '个人版更高 Copilot 和办公 Agent 用量。', '仅月付，部分功能分地区开放。']
+    ]],
+    ['github', 'GitHub Copilot', 'global', 'https://docs.github.com/en/copilot/get-started/plans', [
+      ['free', 'Free', 0, null, 'code', 'IDE 代码补全、聊天和基础 Agent。', '有月度额度。'],
+      ['pro', 'Pro', 10, null, 'code', '不限量 IDE 补全，含代码聊天、评审和 Agent。', '生成和 Agent 消耗 AI 积分，超额规则另见官方。'],
+      ['pro-plus', 'Pro+', 39, null, 'code', '提高 AI 积分和高级模型使用空间。', '补全不限量，Agent 单独计量。'],
+      ['max', 'Max', 100, null, 'code', '面向重度开发的个人更高积分档。', '补全不限量，Agent 单独计量。']
+    ]],
+    ['midjourney', 'Midjourney', 'global', 'https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans', [
+      ['basic', 'Basic', 10, 96, 'creative', '适合偶尔生成风格插画和概念图。', '每月 200 分钟 Fast GPU，无 Relax 出图。'],
+      ['standard', 'Standard', 30, 288, 'creative', 'Relax 模式不限量出图，每月 15 小时 Fast GPU。', 'Relax 速度受排队影响。'],
+      ['pro', 'Pro', 60, 576, 'creative', '提升快速队列额度，增加隐身模式和 Relax 标清视频。', '每月 30 小时 Fast GPU。'],
+      ['mega', 'Mega', 120, 1152, 'creative', '面向更高频的图片和短视频创作。', '每月 60 小时 Fast GPU。']
+    ]],
+    ['poe', 'Poe', 'global', 'https://help.poe.com/hc/en-us/articles/19945140063636-Poe-Purchases-FAQs', [
+      ['free', 'Free', 0, null, 'general research code creative', '用共享点数试用多个模型。', '免费点数每日重置，部分高级模型限订阅用户。', 'https://help.poe.com/hc/en-us/articles/19944206309524-Poe-FAQs/'],
+      ['entry', '订阅起步档', 4.99, null, 'general research code creative', '用同一账号访问多家模型，按点数使用。', '此为起步价；不同模型扣点和可售档位不同。']
+    ]],
+    ['runway', 'Runway', 'global', 'https://runway.com/pricing', [
+      ['free', 'Free', 0, null, 'creative', '视频生成和编辑工具入门。', '125 点一次性发放，按月不补充。'],
+      ['standard', 'Standard', 15, 144, 'creative', '适合短视频制作，扩展生成和导出。', '每月 625 点。'],
+      ['pro', 'Pro', 35, 336, 'creative', '更高的生成配额，适合经常制作短视频。', '每月 2,250 点。'],
+      ['max', 'Max', 95, 912, 'creative', '面向高频视频制作。', '每月 9,500 点，支持结转 1 个月。']
+    ]],
+    ['firefly', 'Adobe Firefly', 'global', 'https://www.adobe.com/products/firefly/plans.html?country=US&locale=en_US', [
+      ['free', 'Free', 0, null, 'creative', '基础图片生成与部分生成式工具。', '免费点数有限。'],
+      ['standard', 'Standard', 9.99, null, 'creative', '图片生成及部分视频、音频能力，适配 Adobe 工作流。', '每月 2,000 生成点数。'],
+      ['pro', 'Pro', 19.99, null, 'creative', '更高的视频、音频和图像生成额度。', '每月 4,000 生成点数。'],
+      ['pro-plus', 'Pro Plus', 49.99, null, 'creative', '面向更频繁的多媒体生成。', '每月 10,000 生成点数。']
+    ]],
+    ['genspark', 'Genspark', 'global', 'https://www.genspark.ai/helpcenter/membership-plans', [
+      ['free', 'Free', 0, null, 'research office', '轻量尝试 AI 调研、演示文稿、表格等工具。', '免费额度有限。'],
+      ['plus', 'Plus', 24.99, 239.99, 'research office', '更适合经常生成幻灯片、文档和会议纪要。', '按功能及用量政策消耗积分。'],
+      ['pro', 'Pro', 249.99, 2399.99, 'research office', '面向高频的长任务和内容制作。', '具体用量按权益表计算。']
+    ]],
+    ['manus', 'Manus', 'global', 'https://help.manus.im/en/articles/11711111-what-is-the-current-membership-pricing-for-manus', [
+      ['free', 'Free', 0, null, 'research office', '尝试多步调研和自动化任务。', '可用积分及并行任务数有限。'],
+      ['pro-4k', 'Pro · 4,000 点', 20, null, 'research office', '增加 Agent 任务和自动化用量。', '任务越复杂，可能消耗更多积分。'],
+      ['pro-8k', 'Pro · 8,000 点', 40, null, 'research office', '适合更频繁的自动化和研究。', '按 Agent 工作量扣减。']
+    ]],
+    ['mistral', 'Mistral Vibe', 'global', 'https://mistral.ai/pricing/', [
+      ['free', 'Free', 0, null, 'general research code office', '原 Le Chat 的聊天、联网搜索和编程入口。', '可用额度有限。'],
+      ['pro', 'Pro', 14.99, null, 'general research code office', '提高聊天、搜索和编程 Agent 用量。', '各工具用量规则见官方。']
+    ]],
+    ['devin', 'Devin Desktop', 'global', 'https://devin.ai/pricing', [
+      ['free', 'Free', 0, null, 'code', '编程编辑器，原 Windsurf。', '模型与 Agent 有免费用量限制。'],
+      ['pro', 'Pro', 20, null, 'code', '多家模型和云端编程 Agent。', '用量按日和周等窗口限制。'],
+      ['max', 'Max', 200, null, 'code', '面向更密集的本地和云端编程任务。', '具体额度和超额规则见官方。']
+    ]],
+    ['meta', 'Meta AI', 'global', 'https://www.meta.com/meta-one-plans/', [
+      ['free', 'Meta AI 基础档', 0, null, 'general creative', '在支持地区使用 Meta AI 问答和基础创作。', '功能依地区和账号开放。'],
+      ['core', 'Meta One Core', 7.99, null, 'creative', '增加图片和视频生成用量。', '部分社交应用权益按地区和账号提供。'],
+      ['premium', 'Meta One Premium', 19.99, null, 'creative', '更高图片和视频创作用量。', '仅在支持地区开放。']
+    ]]
+  ];
+
+  const picks = {
+    all: [
+      ['deepseek-free', '日常中文问答、推理和文件解读，先从免费档开始。'],
+      ['chatgpt-plus', '只订一个海外通用工具时，聊天、看文件、深度研究、出图和编程都能覆盖。'],
+      ['gemini-pro', '常用 Google 文档、Gemini Notebook 或需要云空间，5 TB 和工具一起用更划算。'],
+      ['qwen-go-advanced', '只想增加中文办公助理的任务次数，可以从这一档试起。'],
+      ['kimi-go', '常读长文档、做 PPT 和深度研究时，可以把中文办公放在一个工具里。'],
+      ['gemini-plus', '只需要适量提高日常用量和增加云盘容量时，400 GB 档成本低。'],
+      ['doubao-free', '语音问答和日常多模态需求，可以先用豆包基础版。'],
+      ['yuanbao-free', '要找公众号文章或视频号内容，先试元宝，再回到原文核对。'],
+      ['chatgpt-free', '偶尔处理文件、图片或日常提问，可先看免费用量是否够用。']
+    ],
+    general: [
+      ['deepseek-free', '中文问答、推理和文件解读，免费档就能覆盖不少日常需求。'],
+      ['gemini-plus', '海外低价升级，增加日常额度并带 400 GB 云空间。'],
+      ['chatgpt-plus', '需要把聊天、复杂任务、文件和出图集中在一个工具时再升 Plus。'],
+      ['doubao-free', '常用语音交互和图片辅助，可以先试基础版。'],
+      ['qwen-free', '中文对话、写作和图文任务，可以先试 App 基础档。'],
+      ['chatgpt-go', '主要是聊天和上传时，Go 可以用更低成本增加用量。'],
+      ['chatgpt-free', '轻量通用任务优先测试免费档的额度和效果。'],
+      ['claude-pro', '习惯 Claude 的文风又常处理长文和项目，可从 Pro 起。']
+    ],
+    research: [
+      ['perplexity-pro', '高频查网页、比来源和上传文件时，Pro 能提供更多带引文的研究用量。'],
+      ['yuanbao-free', '搜公众号、视频号和微信生态内容时，元宝免费档就值得试。'],
+      ['kimi-go', '需要把中文长文档和多步深度研究放在一起，Go 的门槛较低。'],
+      ['deepseek-free', '联网搜索和文件解读的入门选择，重要信息记得打开出处核对。'],
+      ['perplexity-free', '偶尔做带来源的网页搜索，先用免费档。'],
+      ['gemini-free', '手头已经有一批资料时，可先用 Gemini Notebook 整理和问答。'],
+      ['gemini-pro', '已有较多资料、常用 Gemini Notebook 或 Workspace 时，Pro 的组合权益更实用。']
+    ],
+    code: [
+      ['github-pro', '日常 IDE 补全优先看这一档。大量跑 Agent 时要另比较 AI 积分。'],
+      ['trae-lite', '想在国内用专门的 AI 编辑器，每月 2,000 积分适合从轻量实用起步。'],
+      ['claude-pro', '在终端用 Claude Code 跑项目可从 Pro 开始，重点观察共享用量和周上限。'],
+      ['kimi-plus', '中文办公任务和 Kimi Code 都常用时，可以共用同一个订阅。'],
+      ['trae-free', '先用每月 500 积分测试项目工作流，再决定要不要升级。'],
+      ['github-free', '偶尔补全、问代码或小量试用 Agent，可以先留在免费档。'],
+      ['grok-plus', '想低价试 Grok Build（原 Cursor），Plus 可用自家模型。'],
+      ['deepseek-free', '只想问代码或解读报错，可以先用免费的网页问答。']
+    ],
+    office: [
+      ['qwen-go-advanced', '只是希望工作助理多做一些中文任务，¥19 月付入门较低。'],
+      ['microsoft-personal', '每天用 Word、Excel 或 PowerPoint，Office 和内置 Copilot 一起订更顺手。'],
+      ['kimi-go', '经常做文档、PPT 和深度研究，Kimi Go 适合当独立中文办公助手。'],
+      ['wps-vip', '主要在 WPS 里写作和排版，可比较大会员与现有会员权益。'],
+      ['gemini-pro', '常用 Gmail、Google 文档或大容量云盘时，组合权益更容易用足。'],
+      ['qwen-free', '日常写作和一般学习问答，先用免费基础档。'],
+      ['gemini-free', '偶尔整理课程资料或上传材料，可先试 Gemini Notebook 的免费用量。'],
+      ['spark-free', '轻量翻译、阅读和作业思路，可以先试星火基础档。']
+    ],
+    creative: [
+      ['midjourney-basic', '主要做少量插画和风格图，先从 Basic 入门；高频出图再看 Standard。'],
+      ['kling-gold', '想在国内试图生视频，可以先看黄金会员并估算单条作品的灵感值。'],
+      ['jimeng-member', '图片和短视频混合创作时，可比较每月积分以及延长、去水印权益。'],
+      ['runway-standard', '主要做海外视频工作流可从 Standard 比价，尤其要看每条视频消耗的点数。'],
+      ['gemini-plus', '偶尔出图又想兼顾聊天、云盘等日常需求，可以试低价组合档。'],
+      ['firefly-standard', '已有 Adobe 创作流程时，标准档适合轻量图片和多媒体任务。'],
+      ['doubao-free', '偶尔体验语音和多模态创作时，先试基础档。'],
+      ['runway-free', '只想测试视频生成，可先用一次性的 125 点免费额度。'],
+      ['firefly-free', '先用免费点数测试图片效果，额度用完后再决定是否订阅。']
+    ]
+  };
+
+  const rankedGroups = [
+    ['聊天', [
+      ['deepseek-free', '免费就能做中文问答、推理和文件解读，日常使用先试这一档。'],
+      ['gemini-plus', '低价增加聊天用量，还附 400 GB 云盘，适合已经在用 Google 服务的人。'],
+      ['chatgpt-plus', '每天除了聊天还要看文件、做研究或出图，一份订阅就能覆盖。']
+    ]],
+    ['办公学习', [
+      ['qwen-go-advanced', '用入门档增加中文工作助理的任务额度，适合经常处理轻量办公任务。此为大陆 iOS 价。', '千问Go! 高级'],
+      ['gemini-free', 'Gemini Notebook（原 NotebookLM）可根据上传的讲义和笔记整理重点、回答问题，轻量学习用免费额度即可。'],
+      ['kimi-go', '常读长文档、做 PPT 或做深度研究时，月费可以同时覆盖这些任务。']
+    ]],
+    ['写代码', [
+      ['github-pro', '适合每天在 IDE 写代码的人，代码补全不限量，Agent 任务另耗积分。'],
+      ['trae-lite', '国内 AI 编辑器，每月含 2,000 积分，适合轻量使用编程 Agent。'],
+      ['claude-pro', '订阅含 Claude Code，适合在终端改项目、跑测试；聊天和编程共用额度。']
+    ]],
+    ['做图', [
+      ['firefly-free', '少量配图或试提示词，免费点数就能起步。'],
+      ['midjourney-basic', '每月有 200 分钟快速生成时间，适合做风格插画、概念图或试不同画风。'],
+      ['jimeng-member', '常用中文提示词出图时，可用每月生成积分反复试稿，再按需做成短视频。此为大陆 iOS 价。', '即梦 AI 会员']
+    ]]
+  ];
+
+  const chartPicks = {
+    all: ['qwen-go-advanced', 'gemini-plus', 'kimi-go', 'trae-lite', 'microsoft-personal', 'midjourney-basic', 'chatgpt-plus', 'claude-pro', 'perplexity-pro', 'gemini-pro'],
+    general: ['gemini-plus', 'chatgpt-go', 'grok-plus', 'kimi-go', 'doubao-standard', 'chatgpt-plus', 'claude-pro', 'gemini-pro'],
+    research: ['poe-entry', 'gemini-plus', 'kimi-go', 'grok-plus', 'gemini-pro', 'perplexity-pro', 'chatgpt-plus', 'manus-pro-4k'],
+    code: ['trae-lite', 'minimax-go', 'grok-plus', 'github-pro', 'kimi-plus', 'chatgpt-plus', 'claude-pro', 'devin-pro'],
+    office: ['qwen-go-advanced', 'wps-vip', 'kimi-go', 'microsoft-personal', 'workbuddy-standard', 'gemini-pro', 'genspark-plus', 'microsoft-premium'],
+    creative: ['gemini-plus', 'kling-gold', 'jimeng-member', 'firefly-standard', 'midjourney-basic', 'runway-standard', 'midjourney-standard', 'grok-premium']
+  };
+
+  const productAliases = {
+    chatgpt: 'OpenAI Chat GPT',
+    gemini: 'Google AI 谷歌 NotebookLM Gemini Notebook',
+    claude: 'Anthropic 克劳德',
+    grok: 'Cursor xAI SuperGrok',
+    microsoft: '微软 Copilot Office 365',
+    devin: 'Windsurf Codeium',
+    kimi: '月之暗面 Moonshot',
+    qwen: '通义千问 阿里 Alibaba',
+    doubao: '字节跳动 Doubao',
+    yuanbao: '腾讯 元宝 Hunyuan 混元',
+    ernie: '文心一言 百度 Baidu',
+    spark: '科大讯飞 iFlytek',
+    chatglm: '智谱 Zhipu',
+    minimax: '稀宇科技',
+    jimeng: '即梦 Dreamina',
+    kling: '可灵 快手 Kling',
+    midjourney: 'MJ',
+    firefly: 'Adobe Firefly'
+  };
+  const normalizeSearch = value => value.normalize('NFKC').trim().toLowerCase();
+
+  const plans = catalog.flatMap(([brandId, brand, market, source, tiers]) => tiers.map(
+    ([tierId, name, month, year, uses, benefits, conditions, planSource]) => ({
+      id: `${brandId}-${tierId}`, brand, market, source: planSource || source,
+      name, month, year, uses: uses.split(' '), benefits, conditions,
+      searchText: normalizeSearch(`${brandId} ${brand} ${name} ${productAliases[brandId] || ''}`)
+    })
+  ));
+
+  const elements = Object.fromEntries([
+    'brand-count', 'plan-count', 'benchmark', 'scenes', 'search', 'market', 'budget', 'billing', 'sort', 'results', 'results-link', 'clear-filters',
+    'chart-body', 'chart-note', 'chart-legend', 'expand', 'value-note', 'recommendations', 'rank-grid', 'table-body', 'table-empty'
+  ].map(id => [id, document.getElementById(id)]));
+  const amount = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 2 });
+  const shortAmount = new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 1 });
+  let activeScene = 'all';
+  let expanded = false;
+
+  function annualSelected(plan) {
+    return elements.billing.value === 'year' && plan.year !== null;
+  }
+
+  function monthlyCny(plan, useAnnual = annualSelected(plan)) {
+    const monthly = useAnnual ? plan.year / 12 : plan.month;
+    return plan.market === 'global' ? monthly * EXCHANGE_RATE : monthly;
+  }
+
+  const byPrice = (first, second) => monthlyCny(first) - monthlyCny(second);
+  const cny = (value, formatter = amount) => `¥${formatter.format(value)}`;
+  const originalPrice = (plan, price) => `${plan.market === 'global' ? '$' : '¥'}${amount.format(price)}`;
+  const planLink = plan => `href="#${plan.id}"`;
+
+  function comparisonPrice(plan) {
+    if (!plan.month) return '免费';
+    const approximate = plan.market === 'global' || annualSelected(plan) ? '≈' : '';
+    const from = plan.id === 'poe-entry' ? '起' : '';
+    return `${approximate}${cny(monthlyCny(plan), shortAmount)}${from}`;
+  }
+
+  function renderChart(filtered) {
+    const paid = filtered.filter(plan => plan.month > 0);
+    elements['chart-legend'].hidden = !paid.length;
+    if (!paid.length) {
+      elements['chart-note'].textContent = filtered.length ? '当前筛选只含可免费使用的套餐' : '可调整关键词、市场、用途或预算';
+      elements['chart-body'].innerHTML = filtered.length
+        ? `<div class="free-list">${filtered.map(plan => `<a ${planLink(plan)}>${plan.brand} ${plan.name}</a>`).join('')}</div>`
+        : '<p class="empty">当前条件下没有匹配套餐。</p>';
+      elements.expand.hidden = true;
+      return;
+    }
+
+    const paidLookup = new Map(paid.map(plan => [plan.id, plan]));
+    const sample = chartPicks[activeScene].map(id => paidLookup.get(id)).filter(Boolean);
+    const sampleIds = new Set(sample.map(plan => plan.id));
+    const rest = paid.filter(plan => !sampleIds.has(plan.id)).sort(byPrice);
+    const displayed = (expanded ? [...paid] : [...sample, ...rest].slice(0, 8)).sort(byPrice);
+    const maxPrice = monthlyCny(displayed[displayed.length - 1]);
+    const unitSize = 10 ** Math.floor(Math.log10(maxPrice));
+    const scale = Math.ceil(maxPrice / (unitSize / 2)) * (unitSize / 2);
+    const billingLabel = elements.billing.value === 'year' ? '可年付档按年费折月' : '按月付标价';
+    elements['chart-note'].textContent = `显示 ${displayed.length} / ${paid.length} 个付费档 · ${billingLabel} · 人民币 / 月`;
+    elements['chart-body'].innerHTML = `
+      <ul class="chart" aria-label="按月成本从低到高排列">
+        ${displayed.map(plan => `
+          <li class="chart-line ${plan.market}">
+            <a class="chart-name" ${planLink(plan)}>${plan.brand} <span>${plan.name}</span></a>
+            <span class="track" aria-hidden="true"><span class="bar" style="width:${monthlyCny(plan) / scale * 100}%"></span></span>
+            <span class="chart-value">${comparisonPrice(plan)}</span>
+          </li>`).join('')}
+      </ul>
+      <div class="chart-axis" aria-hidden="true"><div><span>¥0</span><span>${cny(scale / 2)}</span><span>${cny(scale)}</span></div></div>`;
+    elements.expand.hidden = paid.length <= 8;
+    elements.expand.textContent = expanded ? '收起到 8 个付费档 ↑' : `展开全部 ${paid.length} 个付费档 ↓`;
+    elements.expand.setAttribute('aria-expanded', String(expanded));
+  }
+
+  function renderRecommendations(filtered) {
+    const lookup = new Map(filtered.map(plan => [plan.id, plan]));
+    const candidates = picks[activeScene].filter(([id]) => lookup.has(id)).slice(0, 3);
+    elements['value-note'].textContent = activeScene === 'all'
+      ? '先考虑免费能否满足需求，再看常用功能。'
+      : '结合当前用途、市场与预算。';
+    elements.recommendations.innerHTML = candidates.length ? `
+      <ul class="choice-list">${candidates.map(([id, reason]) => {
+        const plan = lookup.get(id);
+        const price = plan.month ? `${comparisonPrice(plan)} / 月` : '免费';
+        return `<li><div class="choice-head"><a ${planLink(plan)}>${plan.brand} ${plan.name}</a><span class="choice-price">${price}</span></div><p>${reason}</p></li>`;
+      }).join('')}</ul>` : '<p class="empty">当前条件没有优先推荐。可在明细中比较匹配套餐的权益与限制。</p>';
+  }
+
+  function renderRankings() {
+    const lookup = new Map(plans.map(plan => [plan.id, plan]));
+    elements['rank-grid'].innerHTML = rankedGroups.map(([category, entries]) => `
+      <article class="panel rank-card">
+        <h3>${category}</h3>
+        <ol class="rank-list" role="list">${entries.map(([id, reason, label], index) => {
+          const plan = lookup.get(id);
+          const name = label || `${plan.brand} ${plan.name}`;
+          const price = plan.month ? `${originalPrice(plan, plan.month)} / 月` : '免费';
+          const market = plan.market === 'cn' ? '中国大陆' : '海外';
+          const estimate = plan.market === 'global' && plan.month ? ` · 约 ${cny(monthlyCny(plan, false))}` : '';
+          return `<li>
+            <span class="rank-place" aria-label="第 ${index + 1} 名">${index + 1}</span>
+            <div>
+              <div class="rank-head">
+                <a class="rank-name" href="${plan.source}" target="_blank" rel="noopener noreferrer" aria-label="${name} 官方来源（新标签页）">${name} <span aria-hidden="true">↗</span></a>
+                <span class="rank-price">${price} <small>${market}${estimate}</small></span>
+              </div>
+              <p>${reason}</p>
+            </div>
+          </li>`;
+        }).join('')}</ol>
+      </article>`).join('');
+  }
+
+  function priceCell(plan) {
+    if (!plan.month) return '<span class="money">免费</span>';
+    const useAnnual = annualSelected(plan);
+    const raw = useAnnual ? plan.year : plan.month;
+    const unit = useAnnual ? ' / 年' : ' / 月';
+    const from = plan.id === 'poe-entry' ? ' 起' : '';
+    const converted = plan.market === 'global' || useAnnual
+      ? `<span class="local-price">约 ${cny(monthlyCny(plan))} / 月${from}</span>` : '';
+    const counterpart = plan.year === null ? '' : useAnnual
+      ? `<span class="annual">月付 ${originalPrice(plan, plan.month)}</span>`
+      : `<span class="annual">年付 ${originalPrice(plan, plan.year)}</span>`;
+    return `<span class="money">${originalPrice(plan, raw)}<small>${unit}${from}</small></span>${converted}${counterpart}`;
+  }
+
+  function renderTable(filtered) {
+    const sorted = [...filtered];
+    if (elements.sort.value === 'asc') sorted.sort(byPrice);
+    if (elements.sort.value === 'desc') sorted.sort((first, second) => byPrice(second, first));
+    elements['table-empty'].hidden = sorted.length > 0;
+    elements['table-body'].innerHTML = sorted.map(plan => `
+      <tr id="${plan.id}" role="row" tabindex="-1">
+        <th scope="row" role="rowheader">${plan.brand}<span class="plan-cell">${plan.name}</span><span class="region-tag ${plan.market}">${plan.market === 'cn' ? '中国大陆' : '海外 · 美区价'}</span></th>
+        <td role="cell">${priceCell(plan)}</td>
+        <td role="cell">${plan.benefits}</td>
+        <td role="cell" class="details-text">${plan.conditions}</td>
+        <td role="cell"><a class="table-link" href="${plan.source}" target="_blank" rel="noopener noreferrer" aria-label="${plan.brand} ${plan.name} 官方来源（新标签页）">官方来源 ↗</a></td>
+      </tr>`).join('');
+  }
+
+  function matchingPlans() {
+    const market = elements.market.value;
+    const budget = elements.budget.value;
+    const terms = normalizeSearch(elements.search.value).split(/\s+/).filter(Boolean);
+    return plans.filter(plan => (market === 'all' || plan.market === market)
+      && (activeScene === 'all' || plan.uses.includes(activeScene))
+      && (budget === 'all' || monthlyCny(plan) <= Number(budget))
+      && terms.every(term => plan.searchText.includes(term)));
+  }
+
+  function refresh() {
+    const filtered = matchingPlans();
+    const freeCount = filtered.filter(plan => !plan.month).length;
+    elements.results.textContent = `${filtered.length} 个套餐 · ${freeCount} 个免费入口`;
+    elements['results-link'].hidden = !filtered.length;
+    elements['clear-filters'].hidden = activeScene === 'all' && !elements.search.value.trim()
+      && elements.market.value === 'all' && elements.budget.value === 'all' && elements.billing.value === 'month';
+    renderChart(filtered);
+    renderRecommendations(filtered);
+    renderTable(filtered);
+  }
+
+  function refreshFilters() {
+    expanded = false;
+    refresh();
+  }
+
+  function selectScene(scene) {
+    activeScene = scene;
+    for (const button of elements.scenes.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.scene === scene));
+    }
+  }
+
+  elements['brand-count'].textContent = `${catalog.length} 个产品`;
+  elements['plan-count'].textContent = `${plans.length} 个套餐`;
+  elements.benchmark.textContent = `≈ ${cny(Math.round(20 * EXCHANGE_RATE))}`;
+  elements.scenes.addEventListener('click', event => {
+    const button = event.target.closest('[data-scene]');
+    if (!button) return;
+    selectScene(button.dataset.scene);
+    refreshFilters();
+  });
+  for (const field of [elements.market, elements.budget, elements.billing]) {
+    field.addEventListener('change', refreshFilters);
+  }
+  elements.search.addEventListener('input', event => {
+    if (!event.isComposing) refreshFilters();
+  });
+  elements.search.addEventListener('compositionend', refreshFilters);
+  elements.search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || elements['results-link'].hidden) return;
+    event.preventDefault();
+    elements['results-link'].click();
+  });
+  elements['clear-filters'].addEventListener('click', () => {
+    selectScene('all');
+    elements.search.value = '';
+    elements.market.value = 'all';
+    elements.budget.value = 'all';
+    elements.billing.value = 'month';
+    elements.scenes.querySelector('[data-scene="all"]').focus({ preventScroll: true });
+    refreshFilters();
+  });
+  elements.sort.addEventListener('change', () => renderTable(matchingPlans()));
+  elements.expand.addEventListener('click', () => {
+    expanded = !expanded;
+    renderChart(matchingPlans());
+  });
+  renderRankings();
+  refresh();
+  for (const control of document.querySelectorAll('[data-interactive]')) control.hidden = false;
+  document.getElementById('preview-note').hidden = true;
+  </script>
+</body>
+</html>
